@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico Financeiro VHS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: a consultant's diagnostic instrument, calm and exact
+   IDEA a precision gauge: the company is measured, the needle lands on a zone
+   PICTURE the live score scale (0-100, four zones, orange pointer) beside the form, then the full panel
+   COLOUR aluminium ground, white panels, black ink, orange pointer; status green/amber/red only for meaning
+   TYPE Geist 600 display + Geist text
+   LAYOUT laptop: stepper scale across the top, form column left, sticky gauge right; phone: slim sticky gauge bar, then form */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececee);--mut:light-dark(#5b5f66,#a2a6ad);--pan:light-dark(#ffffff,#1d1f22);--line:light-dark(#d3d5d9,#33363b);--acc:#ff4f00;--ok:light-dark(#1f9d55,#3cc47a);--warn:light-dark(#c98a00,#e8b230);--bad:light-dark(#d93025,#ff6b5e);--z1:light-dark(#f6d0cc,#4a2421);--z2:light-dark(#f8e0c4,#4a3420);--z3:light-dark(#f3ecc2,#45401f);--z4:light-dark(#cfeedd,#1f4230)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px;font-weight:600}
+h3{font-size:17px;margin:22px 0 8px;font-weight:600}
+p{margin:0 0 10px}
+.top{padding:24px max(5vw,16px) 12px;max-width:1240px;margin:0 auto}
+.sub{color:var(--mut);margin-top:8px;max-width:62ch}
+.steps{display:flex;gap:4px;margin-top:20px;overflow-x:auto;padding-bottom:4px}
+.steps button{flex:1 0 auto;border:0;background:none;color:var(--mut);font:500 13px Geist,sans-serif;padding:10px 6px 8px;border-top:3px solid var(--line);cursor:pointer;text-align:left;min-height:44px}
+.steps button.done{border-top-color:var(--ink);color:var(--ink)}
+.steps button.on{border-top-color:var(--acc);color:var(--ink);font-weight:600}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 48px;align-items:start}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,28px)}
+.hint{color:var(--mut);font-size:14px}
+.ex{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.f{display:flex;flex-direction:column;gap:5px}
+.f.w{grid-column:1/-1}
+label{font-size:14px;font-weight:500}
+label i{color:var(--acc);font-style:normal}
+input,select{font:16px Geist,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.err input,.err select{border-color:var(--bad)}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:14px;pointer-events:none}
+.money input{padding-left:38px;text-align:right;font-variant-numeric:tabular-nums}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{font:600 15px Geist,sans-serif;border-radius:8px;padding:11px 20px;min-height:44px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--pan)}
+.btn.g{background:none;color:var(--ink);border-color:var(--line)}
+.btn.o{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.lnk{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer;padding:6px 0;min-height:44px}
+.debt{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.debt .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pps{border-bottom:1px solid var(--line);padding:12px 0}
+.pps p{margin:0 0 8px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg label{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:8px;min-height:44px;font-size:13px;cursor:pointer;padding:4px;line-height:1.2}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg input:checked+span{font-weight:600}
+.seg label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.seg label:has(input:focus-visible){outline:2px solid var(--acc)}
+aside{position:sticky;top:12px}
+.gv{font-size:clamp(48px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cls{font-weight:600;font-size:18px;margin-top:4px}
+.scale{position:relative;height:16px;display:grid;grid-template-columns:25fr 25fr 25fr 25fr;border-radius:4px;overflow:visible;margin:22px 0 6px}
+.scale div:nth-child(1){background:var(--z1);border-radius:4px 0 0 4px}
+.scale div:nth-child(2){background:var(--z2)}
+.scale div:nth-child(3){background:var(--z3)}
+.scale div:nth-child(4){background:var(--z4);border-radius:0 4px 4px 0}
+.ptr{position:absolute;top:-8px;width:3px;height:32px;background:var(--acc);border-radius:2px;transform:translateX(-1px);transition:left .4s ease}
+.ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:12px;color:var(--mut)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:18px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.kv b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:600}
+.lock{margin-top:12px;font-size:13px;color:var(--bad)}
+.dims{display:grid;gap:10px;margin:18px 0}
+.dim{display:grid;grid-template-columns:12em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.dim b{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.st-v{background:var(--ok)}.st-a{background:var(--warn)}.st-r{background:var(--bad)}.st-n{background:var(--line)}
+tr.tot td{font-weight:600}
+.alerts{list-style:none;padding:0;margin:0}
+.alerts li{padding:8px 0 8px 18px;position:relative;border-bottom:1px solid var(--line);font-size:15px}
+.alerts li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.alerts li.r::before{background:var(--bad)}
+.head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.rep{margin-top:8px}
+.rep h3:first-child{margin-top:0}
+.rep ul,.rep ol{padding-left:22px;margin:0 0 10px}
+.rep li{margin-bottom:6px}
+.note{background:var(--bg);border-radius:8px;padding:14px 16px;font-size:15px}
+.mob{display:none}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}aside{display:none}.mob{display:flex;position:sticky;top:0;z-index:5;background:var(--pan);border-bottom:1px solid var(--line);padding:8px 16px;gap:12px;align-items:center;font-size:14px}.mob b{font-size:22px;font-variant-numeric:tabular-nums}.mob .scale{flex:1;margin:0;height:10px}.mob .ptr{top:-5px;height:20px}}
+@media(max-width:600px){.grid,.debt .grid{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}.dim{grid-template-columns:8em minmax(0,1fr) 2.5em}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:12px}.stack td.n{text-align:right}}
+@media(prefers-reduced-motion:reduce){.ptr{transition:none}}
+</style>
+</head>
+<body>
+<div class="mob" id="mob"><b id="mScore">0</b><span id="mCls"></span><div class="scale"><div></div><div></div><div></div><div></div><span class="ptr" id="mPtr"></span></div></div>
+<header class="top">
+<h1>Diagnóstico econômico-financeiro</h1>
+<p class="sub">Responda com as médias mensais dos últimos 12 meses e os saldos de hoje. Leva cerca de 20 minutos. Ao final, você recebe o painel da sua empresa e um relatório com as prioridades.</p>
+<nav class="steps" id="steps" aria-label="Etapas"></nav>
+</header>
+<main class="wrap">
+<section class="card" id="form" aria-live="polite"></section>
+<aside class="card" aria-label="Prévia do diagnóstico">
+<div class="hint">Prévia do score</div>
+<div class="gv" id="aScore">0</div>
+<div class="cls" id="aCls"></div>
+<div class="scale"><div></div><div></div><div></div><div></div><span class="ptr" id="aPtr"></span></div>
+<div class="ticks"><span>Crítico</span><span>Risco</span><span>Atenção</span><span>Saudável</span></div>
+<div class="kv" id="aKv"></div>
+<div class="lock" id="aLock"></div>
+</aside>
+</main>
+<script>
+{
+const SEG=['Comércio','Serviços','Indústria','Alimentação','Saúde','Confecção/personalização','Outro'];
+const REG=['MEI','Simples Nacional','Lucro Presumido','Lucro Real','Não sei'];
+const ORI=['Contabilidade','Sistema de gestão','Extrato bancário','Estimativa'];
+const DT=['Empréstimo','Financiamento','Cheque especial','Cartão de crédito','Parcelamento de impostos','Acordo com fornecedor'];
+const PPS=[['Pessoas',['Existe uma pessoa responsável pelo financeiro, com função clara.','Os sócios retiram um pró-labore fixo, e não "o que sobra".','Quem registra entradas e saídas sabe classificar corretamente as despesas.','As decisões de compra, preço e desconto têm regra ou alçada definida.','Os sócios olham os números da empresa pelo menos uma vez por mês.']],['Processos',['Todas as entradas e saídas são registradas no dia em que acontecem.','Contas a pagar e a receber são controladas com vencimento.','O saldo do controle é conferido com o extrato bancário todo mês.','O preço de venda é calculado a partir de custos, impostos e margem.','Existe uma meta ou orçamento mensal de vendas e despesas.']],['Sistema',['A empresa usa sistema de gestão ou planilha padronizada.','O sistema emite relatório de fluxo de caixa e de contas a pagar e receber.','Existe um plano de contas (categorias fixas de receitas e despesas).','A empresa tem DRE gerencial mensal.','A contabilidade entrega balancete ou DRE com regularidade e os sócios usam.']]];
+const SCALE=['Não existe','Raramente','Com falhas','Sempre'];
+const STEPS=[
+{t:'Perfil',d:'Quem é a empresa.',f:[['nome','Nome da empresa','text',1],['resp','Seu nome','text',1],['cnpj','CNPJ (opcional)','text',0],['seg','Segmento','sel',1,SEG],['ativ','Atividade principal','text',1],['reg','Regime tributário','sel',1,REG],['anos','Tempo de operação (anos)','num',1],['func','Funcionários registrados','num',1],['socios','Sócios que trabalham na empresa','num',1],['cid','Cidade/UF','text',1],['email','E-mail','text',1],['whats','WhatsApp','text',1]]},
+{t:'Receitas',d:'Médias mensais dos últimos 12 meses.',o:1,f:[['rb','Faturamento bruto médio mensal','money',1],['melhor','Faturamento do melhor mês','money',1],['pior','Faturamento do pior mês','money',1],['prazo','Vendas a prazo (% do faturamento)','pct',1],['devol','Devoluções e cancelamentos por mês','money',0]]},
+{t:'Custos variáveis',d:'Custos que sobem e descem com as vendas. Média mensal.',o:1,f:[['imp','Impostos sobre vendas (DAS, ICMS, ISS, PIS/COFINS)','money',1],['cmv','Custo das mercadorias, matéria-prima ou insumos vendidos','money',1],['comis','Comissões sobre vendas','money',0],['taxas','Taxas de cartão, maquininha e marketplace','money',1],['fretes','Fretes e embalagens de venda','money',0]]},
+{t:'Despesas fixas',d:'Despesas que existem mesmo sem vender. Média mensal.',o:1,f:[['folha','Salários, encargos e benefícios da equipe','money',1],['prolab','Pró-labore dos sócios','money',1],['aluguel','Aluguel, condomínio e IPTU','money',1],['util','Energia, água, internet e telefone','money',1],['contab','Contabilidade, sistemas e assinaturas','money',1],['mkt','Marketing e publicidade','money',0],['outras','Outras despesas fixas','money',0]]},
+{t:'Capital de giro',d:'Saldos na data de hoje.',o:1,f:[['caixa','Saldo em caixa e bancos','money',1],['aplic','Aplicações com resgate imediato','money',0],['receber','Total a receber de clientes (inclui cartão)','money',1],['estoque','Estoque a preço de custo','money',0],['fornec','Total a pagar a fornecedores','money',1],['atraso','Impostos, encargos ou contas em atraso','money',1],['atrasoSt','Situação do valor em atraso','sel',0,['Sem atraso','Parcelado e em dia','Em aberto']]]},
+{t:'Dívidas',d:'Uma linha por dívida. Se não souber a taxa, deixe em branco.',o:1,debts:1},
+{t:'Retiradas',d:'Separação entre o dinheiro da empresa e o dos sócios.',f:[['retx','Retiradas dos sócios além do pró-labore (por mês)','money',1],['pfpj','A empresa paga contas pessoais dos sócios?','sel',1,['Não','Às vezes','Sim']],['conta','A conta bancária da empresa é separada da pessoal?','sel',1,['Sim','Não']]]},
+{t:'Gestão PPS',d:'Marque o que melhor descreve a rotina da empresa hoje.',pps:1},
+{t:'Resultado',res:1}];
+const EX={v:{nome:'Loja Modelo (exemplo)',resp:'Maria Exemplo',cnpj:'',seg:'Comércio',ativ:'Loja de roupas femininas',reg:'Simples Nacional',anos:'6',func:'5',socios:'2',cid:'Imperatriz/MA',email:'contato@exemplo.com',whats:'(99) 99999-0000',rb:'85000',melhor:'120000',pior:'60000',prazo:'70',devol:'1000',imp:'6800',cmv:'38000',comis:'2500',taxas:'2600',fretes:'600',folha:'14000',prolab:'6000',aluguel:'5500',util:'1400',contab:'1300',mkt:'2000',outras:'1500',caixa:'12000',aplic:'0',receber:'70000',estoque:'95000',fornec:'30000',atraso:'4000',atrasoSt:'Parcelado e em dia',retx:'2500',pfpj:'Às vezes',conta:'Sim'},debts:[{tipo:'Empréstimo',saldo:'60000',parc:'3200',taxa:'2.5',rest:'24'},{tipo:'Cheque especial',saldo:'8000',parc:'800',taxa:'8',rest:''}],pps:[2,1,1,1,2,2,2,0,1,0,2,1,0,0,1],ori:{1:'Sistema de gestão',2:'Estimativa',3:'Extrato bancário',4:'Sistema de gestão',5:'Extrato bancário'}};
+const blank=()=>({v:{atrasoSt:'Sem atraso'},debts:[],pps:Array(15).fill(null),ori:{}});
+let S=Object.assign(JSON.parse(JSON.stringify(EX)),{step:0,isEx:true,report:null,confirmed:false});
+try{const s=localStorage.getItem('vhs-diag');if(s){S=Object.assign(S,JSON.parse(s),{report:null});}}catch(e){}
+const save=()=>{try{localStorage.setItem('vhs-diag',JSON.stringify({v:S.v,debts:S.debts,pps:S.pps,ori:S.ori,step:S.step,isEx:S.isEx}))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=k=>{const x=parseFloat(String(S.v[k]??'').replace(',','.'));return isFinite(x)?x:0};
+const num=v=>{const x=parseFloat(String(v??'').replace(',','.'));return isFinite(x)?x:null};
+const R=v=>v==null||!isFinite(v)?'—':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const P=v=>v==null||!isFinite(v)?'—':(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const D=v=>v==null||!isFinite(v)?'—':Math.round(v)+' dias';
+const X=v=>v==null?'—':!isFinite(v)?'sem cobertura':v.toLocaleString('pt-BR',{maximumFractionDigits:2});
+const hi=(v,g,y)=>v==null?'n':v>=g?'v':v>=y?'a':'r';
+const lo=(v,g,y)=>v==null?'n':v<=g?'v':v<=y?'a':'r';
+const PTS={v:100,a:50,r:0};
+const STN={v:'Verde',a:'Amarelo',r:'Vermelho',n:'Leitura por segmento'};
+function calc(){
+const RB=n('rb'),CV=n('imp')+n('cmv')+n('comis')+n('taxas')+n('fretes')+n('devol'),MC=RB-CV;
+const CF=n('folha')+n('prolab')+n('aluguel')+n('util')+n('contab')+n('mkt')+n('outras'),RO=MC-CF;
+let J=0,PD=0,SD=0,SDk=0,unk=0,cheq=false;
+for(const d of S.debts){const s=num(d.saldo)||0,p=num(d.parc)||0,t=num(d.taxa);SD+=s;PD+=p;if(t==null){if(s>0)unk++}else{J+=s*t/100;SDk+=s}if(/Cheque|Cartão/.test(d.tipo)&&s>0)cheq=true}
+const LG=RO-J,cash=n('caixa')+n('aplic'),retx=n('retx');
+const ok=RB>0,mcp=ok?MC/RB:null,PE=mcp>0?CF/mcp:null;
+const cmv=n('cmv');
+const I={
+mc:{nm:'Margem de contribuição',d:'rent',v:mcp,f:P,st:'n'},
+fx:{nm:'Peso dos fixos',d:'rent',v:ok?CF/RB:null,f:P,st:'n'},
+mop:{nm:'Margem operacional',d:'rent',v:ok?RO/RB:null,f:P},
+mliq:{nm:'Margem líquida gerencial',d:'rent',v:ok?LG/RB:null,f:P},
+pe:{nm:'Ponto de equilíbrio (mês)',d:'rent',v:PE,f:R,st:'n'},
+mseg:{nm:'Margem de segurança',d:'rent',v:ok?(PE==null?-1:(RB-PE)/RB):null,f:P},
+pes:{nm:'Peso de pessoas',d:'rent',v:ok?(n('folha')+n('prolab'))/RB:null,f:P,st:'n'},
+pmr:{nm:'Prazo médio de recebimento',d:'cx',v:ok?n('receber')/RB*30:null,f:D,st:'n'},
+pme:{nm:'Prazo médio de estoque',d:'cx',v:cmv>0?n('estoque')/cmv*30:null,f:D,st:'n'},
+pmp:{nm:'Prazo médio de pagamento',d:'cx',v:cmv>0?n('fornec')/cmv*30:null,f:D,st:'n'},
+ciclo:{nm:'Ciclo financeiro',d:'cx',v:ok?n('receber')/RB*30+(cmv>0?(n('estoque')-n('fornec'))/cmv*30:0):null,f:D},
+ncg:{nm:'Necessidade de capital de giro',d:'cx',v:n('receber')+n('estoque')-n('fornec'),f:R,st:'n'},
+fol:{nm:'Fôlego de caixa',d:'cx',v:CF+PD>0?cash/(CF+PD)*30:null,f:D},
+ret:{nm:'Retiradas extras ÷ resultado operacional',d:'cx',v:RO>0?retx/RO:(retx>0?Infinity:0),f:v=>isFinite(v)?P(v):'resultado ≤ 0'},
+atr:{nm:'Impostos e contas em atraso',d:'cx',v:n('atraso'),f:R},
+comp:{nm:'Comprometimento com parcelas',d:'div',v:ok?PD/RB:null,f:P},
+cob:{nm:'Cobertura da dívida',d:'div',v:PD>0?RO/PD:null,f:v=>PD>0?X(v):'sem dívidas'},
+custo:{nm:'Custo médio da dívida (a.m.)',d:'div',v:SDk>0?J/SDk:null,f:v=>v==null?(SD>0?'taxa não informada':'sem dívidas'):P(v)},
+dfat:{nm:'Dívida sobre faturamento anual',d:'div',v:ok?SD/(RB*12):null,f:P}};
+I.mop.st=hi(I.mop.v,.10,.03);I.mliq.st=hi(I.mliq.v,.08,.02);I.mseg.st=hi(I.mseg.v,.20,.05);I.fol.st=hi(I.fol.v,60,30);I.ciclo.st=lo(I.ciclo.v,30,60);I.ret.st=lo(I.ret.v,.70,1);
+I.atr.st=I.atr.v<=0||S.v.atrasoSt==='Sem atraso'&&I.atr.v<=0?'v':S.v.atrasoSt==='Parcelado e em dia'?'a':'r';
+I.comp.st=lo(I.comp.v,.10,.20);I.cob.st=PD>0?hi(I.cob.v,1.5,1):'v';I.custo.st=SDk>0?lo(J/SDk*100,2,4):(SD>0?'n':'v');I.dfat.st=lo(I.dfat.v,.15,.30);
+const pil=PPS.map((p,i)=>{const a=S.pps.slice(i*5,i*5+5);return a.some(x=>x==null)?null:a.reduce((s,x)=>s+x,0)/15*100});
+const gest=pil.some(x=>x==null)?null:pil.reduce((s,x)=>s+x,0)/3;
+const dm=k=>{const a=Object.values(I).filter(x=>x.d===k&&x.st!=='n');return a.length?a.reduce((s,x)=>s+PTS[x.st],0)/a.length:null};
+const dims={rent:dm('rent'),cx:dm('cx'),div:dm('div'),gest};
+const W={rent:.30,cx:.25,div:.20,gest:.25};let sw=0,ss=0;for(const k in W)if(dims[k]!=null){ss+=dims[k]*W[k];sw+=W[k]}
+const score=sw?Math.round(ss/sw):0;
+let cl=score>=75?'Saudável':score>=50?'Atenção':score>=25?'Risco':'Crítico';
+const locks=[];if(ok&&RO<0)locks.push('resultado operacional negativo');if(I.fol.v!=null&&I.fol.v<15)locks.push('fôlego de caixa abaixo de 15 dias');if(PD>0&&RO/PD<1)locks.push('cobertura da dívida abaixo de 1,0');
+if(locks.length&&(cl==='Saudável'||cl==='Atenção'))cl='Risco';
+const al=[];
+if(n('atraso')>0)al.push(['Há '+R(n('atraso'))+' em impostos, encargos ou contas em atraso.',S.v.atrasoSt==='Em aberto']);
+if(RO>0&&retx>RO)al.push(['As retiradas extras dos sócios ('+R(retx)+') são maiores que o resultado operacional ('+R(RO)+').',1]);
+if(S.v.pfpj&&S.v.pfpj!=='Não')al.push(['A empresa paga contas pessoais dos sócios ('+S.v.pfpj.toLowerCase()+').',0]);
+if(S.v.conta==='Não')al.push(['A conta bancária da empresa não é separada da pessoal.',1]);
+if(ok&&(n('melhor')-n('pior'))/RB>.5)al.push(['Sazonalidade alta: a diferença entre o melhor e o pior mês é '+P((n('melhor')-n('pior'))/RB)+' do faturamento médio.',0]);
+if(cheq)al.push(['A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras.',1]);
+const est=Object.values(S.ori).filter(x=>x==='Estimativa').length;
+const conf=est===0?'Alta':est<=2?'Média':'Baixa';
+return{RB,CV,MC,CF,RO,J,PD,LG,SD,unk,I,pil,dims,score,cl,locks,al,conf,est,ok};}
+function checks(){const w=[];if(n('cmv')>n('rb'))w.push('O custo das mercadorias está maior que o faturamento.');if(n('rb')>0&&(n('folha')+n('prolab')+n('aluguel')+n('util')+n('contab')+n('mkt')+n('outras'))>3*n('rb'))w.push('As despesas fixas passam de 3 vezes o faturamento.');if(n('pior')>n('melhor'))w.push('O pior mês está maior que o melhor mês.');if(n('func')>0&&n('folha')===0)w.push('Há funcionários registrados, mas a folha está zerada.');S.debts.forEach((d,i)=>{if((num(d.parc)||0)>(num(d.saldo)||0)&&num(d.saldo)>0)w.push('Na dívida '+(i+1)+', a parcela é maior que o saldo devedor.')});return w}
+const stepsEl=document.getElementById('steps'),formEl=document.getElementById('form');
+function field([k,lab,t,req,opts]){const v=S.v[k]??'';const L='<label for="f-'+k+'">'+esc(lab)+(req?' <i>*</i>':'')+'</label>';
+if(t==='sel')return'<div class="f" data-f="'+k+'">'+L+'<select id="f-'+k+'" data-k="'+k+'"><option value="">Selecione</option>'+opts.map(o=>'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div>';
+if(t==='money')return'<div class="f" data-f="'+k+'">'+L+'<div class="money"><span>R$</span><input id="f-'+k+'" data-k="'+k+'" type="number" inputmode="decimal" min="0" step="any" value="'+esc(v)+'"></div></div>';
+const ty=t==='text'?'text':'number';return'<div class="f'+(t==='text'&&(k==='ativ'||k==='nome')?' w':'')+'" data-f="'+k+'">'+L+'<input id="f-'+k+'" data-k="'+k+'" type="'+ty+'"'+(ty==='number'?' inputmode="decimal" min="0" step="any"':'')+' value="'+esc(v)+'"></div>'}
+function oriSel(i){const v=S.ori[i]||'';return'<div class="f w" style="margin-top:6px"><label for="o-'+i+'">De onde vêm esses números?</label><select id="o-'+i+'" data-o="'+i+'"><option value="">Selecione</option>'+ORI.map(o=>'<option'+(o===v?' selected':'')+'>'+o+'</option>').join('')+'</select></div>'}
+function renderSteps(){stepsEl.innerHTML=STEPS.map((s,i)=>'<button type="button" data-go="'+i+'" class="'+(i===S.step?'on':i<S.step?'done':'')+'"'+(i===S.step?' aria-current="step"':'')+'>'+(i+1)+'. '+s.t+'</button>').join('')}
+function render(){renderSteps();const s=STEPS[S.step];let h='';
+if(S.step===0)h+='<div class="ex">'+(S.isEx?'<span>Formulário aberto com dados de exemplo para você ver o resultado.</span><button class="lnk" data-act="clear">Limpar e preencher do zero</button>':'<button class="lnk" data-act="ex">Carregar dados de exemplo</button>')+'</div>';
+if(s.res){formEl.innerHTML=h+result();renderSteps();return}
+h+='<h2>'+s.t+'</h2><p class="hint">'+s.d+'</p>';
+if(s.f)h+='<div class="grid" style="margin-top:16px">'+s.f.map(field).join('')+(s.o?oriSel(S.step):'')+'</div>';
+if(s.debts){h+='<div style="margin-top:16px">'+(S.debts.length?'':'<p class="note">Nenhuma dívida cadastrada. Se a empresa não tem dívidas, pode seguir.</p>')+S.debts.map((d,i)=>'<div class="debt"><div class="grid"><div class="f"><label for="d-'+i+'-tipo">Tipo</label><select id="d-'+i+'-tipo" data-d="'+i+':tipo">'+DT.map(o=>'<option'+(o===d.tipo?' selected':'')+'>'+o+'</option>').join('')+'</select></div>'+[['saldo','Saldo devedor (R$)'],['parc','Parcela mensal (R$)'],['taxa','Taxa de juros (% a.m.)'],['rest','Parcelas restantes']].map(([k,l])=>'<div class="f"><label for="d-'+i+'-'+k+'">'+l+'</label><input id="d-'+i+'-'+k+'" data-d="'+i+':'+k+'" type="number" inputmode="decimal" min="0" step="any" value="'+esc(d[k])+'"></div>').join('')+'<div class="f" style="justify-content:end"><button class="btn g" data-del="'+i+'">Remover</button></div></div></div>').join('')+'<button class="btn g" data-act="add">Adicionar dívida</button>'+oriSel(S.step)+'</div>'}
+if(s.pps){let q=0;h+=PPS.map(([p,qs])=>'<h3>'+p+'</h3>'+qs.map(t=>{const i=q++;return'<div class="pps" data-f="pps'+i+'"><p>'+t+'</p><div class="seg" role="radiogroup" aria-label="'+esc(t)+'">'+SCALE.map((l,v)=>'<label><input type="radio" name="pps'+i+'" data-p="'+i+'" value="'+v+'"'+(S.pps[i]===v?' checked':'')+'><span>'+v+' · '+l+'</span></label>').join('')+'</div></div>'}).join('')).join('')}
+h+='<div class="nav"><button class="btn g" data-act="back"'+(S.step===0?' disabled':'')+'>Voltar</button><button class="btn" data-act="next">'+(S.step===STEPS.length-2?'Ver resultado':'Próximo')+'</button></div>';
+formEl.innerHTML=h}
+function missing(i){const s=STEPS[i],m=[];if(s.f)s.f.forEach(f=>{if(f[3]&&String(S.v[f[0]]??'').trim()==='')m.push(f[0])});if(s.pps)S.pps.forEach((x,j)=>{if(x==null)m.push('pps'+j)});return m}
+function mark(m){formEl.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));m.forEach(k=>{const e=formEl.querySelector('[data-f="'+k+'"]');if(e)e.classList.add('err')});if(m.length){const e=formEl.querySelector('.err input,.err select');if(e)e.focus()}}
+function preview(){const c=calc();for(const p of['a','m']){document.getElementById(p+'Score').textContent=c.score;document.getElementById(p+'Cls').textContent=c.cl;document.getElementById(p+'Ptr').style.left=Math.max(0,Math.min(100,c.score))+'%'}
+document.getElementById('aKv').innerHTML=[['Faturamento médio',R(c.RB)],['Margem de contribuição',P(c.I.mc.v)],['Resultado operacional',R(c.RO)],['Ponto de equilíbrio',R(c.I.pe.v)],['Fôlego de caixa',D(c.I.fol.v)]].map(([a,b])=>'<span>'+a+'</span><b>'+esc(b)+'</b>').join('');
+document.getElementById('aLock').textContent=c.locks.length?'Trava de segurança: '+c.locks.join('; ')+'.':''}
+function result(){const c=calc(),w=checks();const dn={rent:'Rentabilidade',cx:'Caixa e capital de giro',div:'Endividamento',gest:'Gestão PPS'};
+let h='<div class="head"><div><h2>'+esc(S.v.nome||'Sua empresa')+'</h2><p class="hint">'+esc([S.v.seg,S.v.reg,S.v.cid].filter(Boolean).join(' · '))+' · Diagnóstico de '+new Date().toLocaleDateString('pt-BR')+' · Confiança dos dados: '+c.conf+'</p></div><div><div class="gv">'+c.score+'</div><div class="cls">'+c.cl+'</div></div></div>';
+h+='<div class="scale"><div></div><div></div><div></div><div></div><span class="ptr" style="left:'+c.score+'%"></span></div><div class="ticks"><span>Crítico</span><span>Risco</span><span>Atenção</span><span>Saudável</span></div>';
+if(c.locks.length)h+='<p class="lock">Classificação limitada a "Risco" por: '+c.locks.join('; ')+'.</p>';
+if(w.length)h+='<h3>Dados a conferir</h3><ul class="alerts">'+w.map(x=>'<li class="r">'+esc(x)+'</li>').join('')+'</ul><p class="hint">Volte e corrija, ou siga: esses pontos aparecem no relatório como "a validar".</p>';
+h+='<h3>Notas por dimensão</h3><div class="dims">'+Object.keys(dn).map(k=>'<div class="dim"><span>'+dn[k]+'</span><div class="bar"><i style="width:'+(c.dims[k]??0)+'%"></i></div><b>'+(c.dims[k]==null?'—':Math.round(c.dims[k]))+'</b></div>').join('')+'</div>';
+h+='<p class="hint">PPS por pilar: '+PPS.map((p,i)=>p[0]+' '+(c.pil[i]==null?'—':Math.round(c.pil[i])) ).join(' · ')+'</p>';
+if(c.al.length)h+='<h3>Alertas</h3><ul class="alerts">'+c.al.map(([t,r])=>'<li'+(r?' class="r"':'')+'>'+esc(t)+'</li>').join('')+'</ul>';
+const dl={rent:'Rentabilidade',cx:'Caixa',div:'Endividamento'};
+h+='<h3>Painel de indicadores</h3><div class="scroll"><table class="stack"><thead><tr><th>Indicador</th><th>Dimensão</th><th class="n">Valor</th><th>Situação</th></tr></thead><tbody>'+Object.values(c.I).map(x=>'<tr><td>'+x.nm+'</td><td>'+dl[x.d]+'</td><td class="n">'+esc(x.f(x.v))+'</td><td><span class="dot st-'+x.st+'"></span>'+STN[x.st]+'</td></tr>').join('')+'</tbody></table></div>';
+const rows=[['Faturamento bruto',c.RB],['(−) Custos variáveis',-c.CV],['= Margem de contribuição',c.MC,1],['(−) Despesas fixas',-c.CF],['= Resultado operacional',c.RO,1],['(−) Juros estimados',-c.J],['= Lucro líquido gerencial',c.LG,1]];
+h+='<h3>DRE gerencial mensal</h3><div class="scroll"><table><thead><tr><th>Linha</th><th class="n">R$/mês</th><th class="n">% fat.</th></tr></thead><tbody>'+rows.map(([l,v,t])=>'<tr'+(t?' class="tot"':'')+'><td>'+l+'</td><td class="n">'+R(v)+'</td><td class="n">'+(c.RB?P(v/c.RB):'—')+'</td></tr>').join('')+'</tbody></table></div>';
+if(c.unk)h+='<p class="hint">'+c.unk+' dívida(s) sem taxa informada: os juros estão subestimados.</p>';
+h+='<h3>Relatório da IA</h3><div id="rep">'+(S.report?'':'<p class="hint">A IA lê os números acima e redige o resumo, a análise por dimensão, os riscos e as 3 prioridades. Ela não recalcula nada. Nome e contato não são enviados.</p><button class="btn o" data-act="ai">Gerar relatório</button>')+'</div>';
+h+='<h3>Envie seu diagnóstico para a VHS</h3><p>Para receber a devolutiva, envie seus números para a VHS. O WhatsApp abre com tudo pronto; é só tocar em enviar.</p><p><a class="btn o" style="display:inline-flex;align-items:center;text-decoration:none" href="https://wa.me/5599985051553?text='+encodeURIComponent(sendText())+'" target="_blank" rel="noopener">Enviar meu diagnóstico para a VHS</a></p>';
+h+='<h3>Limitações e próximo passo</h3><p>Este diagnóstico é uma leitura gerencial feita com dados informados por você, sem conferência de documentos. Não é auditoria, laudo contábil nem parecer tributário.</p><p class="note">O plano de ação 30/60/90 dias, com o passo a passo para cada prioridade, é apresentado na reunião de devolutiva gratuita com a VHS Soluções Contábeis e Empresariais.</p><p class="hint">WhatsApp da VHS: (99) 98505-1553</p>';
+h+='<div class="nav"><button class="btn g" data-act="back">Voltar ao formulário</button><button class="btn g" data-act="copy">Copiar resumo</button></div>';
+setTimeout(()=>{if(S.report)showRep(S.report)},0);return h}
+function sendText(){const c=calc(),v=S.v,w=checks();const L=[];
+L.push('*Diagnóstico econômico-financeiro*');L.push('Empresa: '+(v.nome||'')+(v.cnpj?' · CNPJ '+v.cnpj:''));L.push('Responsável: '+(v.resp||'')+' · '+(v.whats||'')+' · '+(v.email||''));L.push((v.seg||'')+' · '+(v.ativ||'')+' · '+(v.reg||'')+' · '+(v.cid||''));L.push(v.anos+' anos · '+v.func+' funcionários · '+v.socios+' sócios');
+L.push('');L.push('*Score '+c.score+' · '+c.cl+'*'+(c.locks.length?' (trava: '+c.locks.join('; ')+')':''));L.push('Rentabilidade '+Math.round(c.dims.rent??0)+' · Caixa '+Math.round(c.dims.cx??0)+' · Endividamento '+Math.round(c.dims.div??0)+' · Gestão '+(c.dims.gest==null?'—':Math.round(c.dims.gest)));
+L.push('PPS: Pessoas '+Math.round(c.pil[0]??0)+' · Processos '+Math.round(c.pil[1]??0)+' · Sistema '+Math.round(c.pil[2]??0));L.push('Confiança dos dados: '+c.conf);
+L.push('');L.push('*DRE mensal*');L.push('Faturamento '+R(c.RB)+' · CV '+R(c.CV)+' · MC '+R(c.MC)+' · Fixos '+R(c.CF)+' · Res. operacional '+R(c.RO)+' · Juros '+R(c.J)+' · Lucro líquido '+R(c.LG));
+L.push('');L.push('*Indicadores*');for(const x of Object.values(c.I))L.push('- '+x.nm+': '+x.f(x.v)+(x.st==='n'?'':' ('+STN[x.st]+')'));
+L.push('');L.push('*Dados informados*');L.push('Melhor mês '+R(n('melhor'))+' · pior '+R(n('pior'))+' · a prazo '+n('prazo')+'%');L.push('Caixa '+R(n('caixa'))+' · aplic. '+R(n('aplic'))+' · receber '+R(n('receber'))+' · estoque '+R(n('estoque'))+' · fornecedores '+R(n('fornec'))+' · atraso '+R(n('atraso'))+' ('+(v.atrasoSt||'')+')');
+S.debts.forEach((d,i)=>L.push('Dívida '+(i+1)+': '+d.tipo+' · saldo '+R(num(d.saldo))+' · parcela '+R(num(d.parc))+' · taxa '+(d.taxa||'?')+'% a.m. · '+(d.rest||'?')+' parcelas'));
+L.push('Retiradas extras '+R(n('retx'))+' · paga contas pessoais: '+(v.pfpj||'')+' · conta separada: '+(v.conta||''));
+if(c.al.length){L.push('');L.push('*Alertas*');c.al.forEach(a=>L.push('- '+a[0]))}
+if(w.length){L.push('');L.push('*Dados a conferir*');w.forEach(x=>L.push('- '+x))}
+return L.join('\n')}
+function payload(){const c=calc(),w=checks();const ind={};for(const k in c.I){const x=c.I[k];ind[x.nm]={valor:x.f(x.v),situacao:STN[x.st]}}
+return{empresa:{segmento:S.v.seg,atividade:S.v.ativ,regime:S.v.reg,anos:S.v.anos,funcionarios:S.v.func,socios:S.v.socios},classificacao:c.cl,score:c.score,travas:c.locks,notas_dimensao:{rentabilidade:c.dims.rent,caixa:c.dims.cx,endividamento:c.dims.div,gestao_pps:c.dims.gest},pps_pilares:{pessoas:c.pil[0],processos:c.pil[1],sistema:c.pil[2]},dre_mensal:{faturamento:R(c.RB),custos_variaveis:R(c.CV),margem_contribuicao:R(c.MC),despesas_fixas:R(c.CF),resultado_operacional:R(c.RO),juros_estimados:R(c.J),lucro_liquido_gerencial:R(c.LG)},indicadores:ind,alertas:c.al.map(a=>a[0]),dados_a_validar:w,confianca_dados:c.conf,blocos_estimados:Object.entries(S.ori).filter(([,v])=>v==='Estimativa').map(([k])=>STEPS[k].t),dividas_sem_taxa:c.unk}}
+const RULES='Você é consultor financeiro sênior da VHS Soluções Contábeis e Empresariais e escreve o relatório de diagnóstico para o dono de uma pequena empresa brasileira.\nRegras:\n1. Use somente os números do JSON. Nunca recalcule, estime ou crie valores.\n2. Não cite leis, alíquotas ou normas tributárias. Assunto fiscal vira "ponto a revisar com a contabilidade".\n3. Todo achado segue: número, o que significa, consequência para o negócio.\n4. Linguagem de empresário, frases curtas, trate por "sua empresa". Português do Brasil.\n5. Tom direto e respeitoso, sem alarmismo e sem elogio vazio.\n6. Se os dados se contradizem, apresente como pergunta a investigar.\n7. Sinalize dados estimados ou a validar.\n8. Prioridades: no máximo 3, cada uma com o indicador que deve melhorar. Diga o que atacar, sem passo a passo; o plano detalhado é apresentado na reunião de devolutiva.\n9. Não prometa resultados. Indicadores com situação "Leitura por segmento" não têm faixa fixa: interprete-os considerando o segmento.\nResponda apenas com JSON neste formato: {"resumo":"2 a 3 frases com a situação geral","achados":["3 achados"],"dimensoes":{"rentabilidade":"1 parágrafo","caixa":"1 parágrafo","endividamento":"1 parágrafo","gestao":"1 parágrafo sobre Pessoas, Processos e Sistema"},"riscos":["até 5 riscos, do mais grave ao menos grave"],"prioridades":[{"titulo":"o que atacar","indicador":"indicador que deve melhorar","porque":"1 frase"}]}\nDados do diagnóstico:\n';
+function el(t,txt){const e=document.createElement(t);if(txt!=null)e.textContent=txt;return e}
+function list(arr,t){const u=el(t||'ul');(arr||[]).forEach(x=>u.appendChild(el('li',String(x))));return u}
+function showRep(r){const box=document.getElementById('rep');if(!box)return;box.innerHTML='';const d=el('div');d.className='rep';
+d.appendChild(el('h3','Resumo executivo'));d.appendChild(el('p',r.resumo));d.appendChild(el('p','Principais achados:'));d.appendChild(list(r.achados));
+const nm={rentabilidade:'Rentabilidade',caixa:'Caixa e capital de giro',endividamento:'Endividamento',gestao:'Gestão (PPS)'};d.appendChild(el('h3','Análise por dimensão'));
+for(const k in nm){if(r.dimensoes&&r.dimensoes[k]){const p=el('p');const b=el('b',nm[k]+'. ');p.appendChild(b);p.appendChild(document.createTextNode(r.dimensoes[k]));d.appendChild(p)}}
+d.appendChild(el('h3','Riscos prioritários'));d.appendChild(list(r.riscos,'ol'));
+d.appendChild(el('h3','Prioridades de ação'));const o=el('ol');(r.prioridades||[]).forEach(x=>{const li=el('li');li.appendChild(el('b',String(x.titulo||'')));li.appendChild(document.createTextNode(' Indicador: '+(x.indicador||'')+'. '+(x.porque||'')));o.appendChild(li)});d.appendChild(o);
+box.appendChild(d)}
+async function genAI(btn){const box=document.getElementById('rep');let sample=null;try{sample=await window.claude?.use?.('sample')}catch(e){}
+if(!sample){box.innerHTML='';box.appendChild(el('p','A redação pela IA funciona quando esta página é aberta por uma conta Claude. O painel e a DRE acima já estão completos.'));return}
+btn.disabled=true;btn.textContent='Gerando relatório...';
+try{const r=await sample.json(RULES+JSON.stringify(payload(),null,1),{modelTier:'default'});S.report=r;showRep(r)}
+catch(e){btn.disabled=false;btn.textContent='Tentar de novo';const m=e&&e.code==='rate_limited'?'Muitos pedidos em pouco tempo. Aguarde um minuto e tente de novo.':e&&e.code==='not_granted'?'A IA não foi autorizada nesta página.':'Não foi possível gerar o relatório agora.';box.insertBefore(el('p',m),btn)}}
+function summary(){const c=calc();let t='Diagnóstico econômico-financeiro: '+(S.v.nome||'')+'\nScore '+c.score+' · '+c.cl+'\n\n';t+=Object.values(c.I).map(x=>x.nm+': '+x.f(x.v)+' ('+STN[x.st]+')').join('\n');if(S.report){t+='\n\nResumo: '+S.report.resumo+'\nPrioridades:\n'+(S.report.prioridades||[]).map((x,i)=>(i+1)+'. '+x.titulo+' ('+x.indicador+')').join('\n')}return t}
+function go(i){S.step=Math.max(0,Math.min(STEPS.length-1,i));save();render();window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.go!=null){go(+b.dataset.go);return}
+if(b.dataset.del!=null){S.debts.splice(+b.dataset.del,1);save();render();preview();return}
+const a=b.dataset.act;if(!a)return;e.preventDefault();
+if(a==='next'){const m=missing(S.step);if(m.length){mark(m);return}go(S.step+1)}
+else if(a==='back')go(S.step===STEPS.length-1?STEPS.length-2:S.step-1);
+else if(a==='add'){S.debts.push({tipo:'Empréstimo',saldo:'',parc:'',taxa:'',rest:''});save();render()}
+else if(a==='clear'){Object.assign(S,blank(),{isEx:false,report:null});save();render();preview()}
+else if(a==='ex'){Object.assign(S,JSON.parse(JSON.stringify(EX)),{isEx:true,report:null});save();render();preview()}
+else if(a==='ai')genAI(b);
+else if(a==='copy'){try{await navigator.clipboard.writeText(summary());b.textContent='Copiado'}catch(err){b.textContent='Não foi possível copiar'}}});
+formEl.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S.v[t.dataset.k]=t.value}else if(t.dataset.d){const[i,k]=t.dataset.d.split(':');S.debts[+i][k]=t.value}else if(t.dataset.o){S.ori[t.dataset.o]=t.value}else if(t.dataset.p){S.pps[+t.dataset.p]=+t.value}else return;
+const f=t.closest('.err');if(f)f.classList.remove('err');S.report=null;save();preview()});
+formEl.addEventListener('change',e=>{if(e.target.tagName==='SELECT')formEl.dispatchEvent(new Event('input'))});
+window.claude?.hot?.snapshot?.(()=>({v:S.v,debts:S.debts,pps:S.pps,ori:S.ori,step:S.step,isEx:S.isEx}));
+render();preview();
+}
+</script>
+</body>
+</html>
