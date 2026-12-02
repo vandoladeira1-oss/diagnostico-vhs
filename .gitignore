@@ -1,4 +1,25 @@
-.env*.local
-node_modules
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# next.js / build
+/.next/
+/out/
+/build
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# env (segredos nunca vão para o git)
+.env*
+!.env.example
+
+# vercel
 .vercel
-.next
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*

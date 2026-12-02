@@ -1,0 +1,2030 @@
+{
+ "exemplo": {
+  "input": {
+   "v": {
+    "nome": "Loja Modelo (exemplo)",
+    "resp": "Maria Exemplo",
+    "cnpj": "",
+    "seg": "Comércio",
+    "ativ": "Loja de roupas femininas",
+    "reg": "Simples Nacional",
+    "anos": "6",
+    "func": "5",
+    "socios": "2",
+    "cid": "Imperatriz/MA",
+    "email": "contato@exemplo.com",
+    "whats": "(99) 99999-0000",
+    "rb": "85000",
+    "melhor": "120000",
+    "pior": "60000",
+    "prazo": "70",
+    "devol": "1000",
+    "imp": "6800",
+    "cmv": "38000",
+    "comis": "2500",
+    "taxas": "2600",
+    "fretes": "600",
+    "folha": "14000",
+    "prolab": "6000",
+    "aluguel": "5500",
+    "util": "1400",
+    "contab": "1300",
+    "mkt": "2000",
+    "outras": "1500",
+    "caixa": "12000",
+    "aplic": "0",
+    "receber": "70000",
+    "estoque": "95000",
+    "fornec": "30000",
+    "atraso": "4000",
+    "atrasoSt": "Parcelado e em dia",
+    "retx": "2500",
+    "pfpj": "Às vezes",
+    "conta": "Sim"
+   },
+   "debts": [
+    {
+     "tipo": "Empréstimo",
+     "saldo": "60000",
+     "parc": "3200",
+     "taxa": "2.5",
+     "rest": "24"
+    },
+    {
+     "tipo": "Cheque especial",
+     "saldo": "8000",
+     "parc": "800",
+     "taxa": "8",
+     "rest": ""
+    }
+   ],
+   "pps": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    0,
+    1
+   ],
+   "ori": {
+    "1": "Sistema de gestão",
+    "2": "Estimativa",
+    "3": "Extrato bancário",
+    "4": "Sistema de gestão",
+    "5": "Extrato bancário"
+   }
+  },
+  "calc": {
+   "RB": 85000,
+   "CV": 51500,
+   "MC": 33500,
+   "CF": 31700,
+   "RO": 1800,
+   "J": 2140,
+   "PD": 4000,
+   "LG": -340,
+   "SD": 68000,
+   "unk": 0,
+   "pil": [
+    46.666666666666664,
+    33.33333333333333,
+    26.666666666666668
+   ],
+   "dims": {
+    "rent": 16.666666666666668,
+    "cx": 12.5,
+    "div": 62.5,
+    "gest": 35.55555555555556
+   },
+   "score": 30,
+   "cl": "Risco",
+   "locks": [
+    "fôlego de caixa abaixo de 15 dias",
+    "cobertura da dívida abaixo de 1,0"
+   ],
+   "al": [
+    [
+     "Há R$ 4.000 em impostos, encargos ou contas em atraso.",
+     false
+    ],
+    [
+     "As retiradas extras dos sócios (R$ 2.500) são maiores que o resultado operacional (R$ 1.800).",
+     true
+    ],
+    [
+     "A empresa paga contas pessoais dos sócios (às vezes).",
+     false
+    ],
+    [
+     "Sazonalidade alta: a diferença entre o melhor e o pior mês é 70,6% do faturamento médio.",
+     false
+    ],
+    [
+     "A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras.",
+     true
+    ]
+   ],
+   "conf": "Média",
+   "est": 1,
+   "ok": true,
+   "I": {
+    "mc": {
+     "v": 0.3941176470588235,
+     "st": "n",
+     "txt": "39,4%"
+    },
+    "fx": {
+     "v": 0.3729411764705882,
+     "st": "n",
+     "txt": "37,3%"
+    },
+    "mop": {
+     "v": 0.021176470588235293,
+     "st": "r",
+     "txt": "2,1%"
+    },
+    "mliq": {
+     "v": -0.004,
+     "st": "r",
+     "txt": "-0,4%"
+    },
+    "pe": {
+     "v": 80432.83582089552,
+     "st": "n",
+     "txt": "R$ 80.433"
+    },
+    "mseg": {
+     "v": 0.053731343283582145,
+     "st": "a",
+     "txt": "5,4%"
+    },
+    "pes": {
+     "v": 0.23529411764705882,
+     "st": "n",
+     "txt": "23,5%"
+    },
+    "pmr": {
+     "v": 24.705882352941174,
+     "st": "n",
+     "txt": "25 dias"
+    },
+    "pme": {
+     "v": 75,
+     "st": "n",
+     "txt": "75 dias"
+    },
+    "pmp": {
+     "v": 23.68421052631579,
+     "st": "n",
+     "txt": "24 dias"
+    },
+    "ciclo": {
+     "v": 76.02167182662538,
+     "st": "r",
+     "txt": "76 dias"
+    },
+    "ncg": {
+     "v": 135000,
+     "st": "n",
+     "txt": "R$ 135.000"
+    },
+    "fol": {
+     "v": 10.08403361344538,
+     "st": "r",
+     "txt": "10 dias"
+    },
+    "ret": {
+     "v": 1.3888888888888888,
+     "st": "r",
+     "txt": "138,9%"
+    },
+    "atr": {
+     "v": 4000,
+     "st": "a",
+     "txt": "R$ 4.000"
+    },
+    "comp": {
+     "v": 0.047058823529411764,
+     "st": "v",
+     "txt": "4,7%"
+    },
+    "cob": {
+     "v": 0.45,
+     "st": "r",
+     "txt": "0,45"
+    },
+    "custo": {
+     "v": 0.03147058823529412,
+     "st": "a",
+     "txt": "3,1%"
+    },
+    "dfat": {
+     "v": 0.06666666666666667,
+     "st": "v",
+     "txt": "6,7%"
+    }
+   }
+  },
+  "checks": [],
+  "payload": {
+   "empresa": {
+    "segmento": "Comércio",
+    "atividade": "Loja de roupas femininas",
+    "regime": "Simples Nacional",
+    "anos": "6",
+    "funcionarios": "5",
+    "socios": "2"
+   },
+   "classificacao": "Risco",
+   "score": 30,
+   "travas": [
+    "fôlego de caixa abaixo de 15 dias",
+    "cobertura da dívida abaixo de 1,0"
+   ],
+   "notas_dimensao": {
+    "rentabilidade": 16.666666666666668,
+    "caixa": 12.5,
+    "endividamento": 62.5,
+    "gestao_pps": 35.55555555555556
+   },
+   "pps_pilares": {
+    "pessoas": 46.666666666666664,
+    "processos": 33.33333333333333,
+    "sistema": 26.666666666666668
+   },
+   "dre_mensal": {
+    "faturamento": "R$ 85.000",
+    "custos_variaveis": "R$ 51.500",
+    "margem_contribuicao": "R$ 33.500",
+    "despesas_fixas": "R$ 31.700",
+    "resultado_operacional": "R$ 1.800",
+    "juros_estimados": "R$ 2.140",
+    "lucro_liquido_gerencial": "-R$ 340"
+   },
+   "indicadores": {
+    "Margem de contribuição": {
+     "valor": "39,4%",
+     "situacao": "Leitura por segmento"
+    },
+    "Peso dos fixos": {
+     "valor": "37,3%",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem operacional": {
+     "valor": "2,1%",
+     "situacao": "Vermelho"
+    },
+    "Margem líquida gerencial": {
+     "valor": "-0,4%",
+     "situacao": "Vermelho"
+    },
+    "Ponto de equilíbrio (mês)": {
+     "valor": "R$ 80.433",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem de segurança": {
+     "valor": "5,4%",
+     "situacao": "Amarelo"
+    },
+    "Peso de pessoas": {
+     "valor": "23,5%",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de recebimento": {
+     "valor": "25 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de estoque": {
+     "valor": "75 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de pagamento": {
+     "valor": "24 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Ciclo financeiro": {
+     "valor": "76 dias",
+     "situacao": "Vermelho"
+    },
+    "Necessidade de capital de giro": {
+     "valor": "R$ 135.000",
+     "situacao": "Leitura por segmento"
+    },
+    "Fôlego de caixa": {
+     "valor": "10 dias",
+     "situacao": "Vermelho"
+    },
+    "Retiradas extras ÷ resultado operacional": {
+     "valor": "138,9%",
+     "situacao": "Vermelho"
+    },
+    "Impostos e contas em atraso": {
+     "valor": "R$ 4.000",
+     "situacao": "Amarelo"
+    },
+    "Comprometimento com parcelas": {
+     "valor": "4,7%",
+     "situacao": "Verde"
+    },
+    "Cobertura da dívida": {
+     "valor": "0,45",
+     "situacao": "Vermelho"
+    },
+    "Custo médio da dívida (a.m.)": {
+     "valor": "3,1%",
+     "situacao": "Amarelo"
+    },
+    "Dívida sobre faturamento anual": {
+     "valor": "6,7%",
+     "situacao": "Verde"
+    }
+   },
+   "alertas": [
+    "Há R$ 4.000 em impostos, encargos ou contas em atraso.",
+    "As retiradas extras dos sócios (R$ 2.500) são maiores que o resultado operacional (R$ 1.800).",
+    "A empresa paga contas pessoais dos sócios (às vezes).",
+    "Sazonalidade alta: a diferença entre o melhor e o pior mês é 70,6% do faturamento médio.",
+    "A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras."
+   ],
+   "dados_a_validar": [],
+   "confianca_dados": "Média",
+   "blocos_estimados": [
+    "Custos variáveis"
+   ],
+   "dividas_sem_taxa": 0
+  },
+  "sendText": "*Diagnóstico econômico-financeiro*\nEmpresa: Loja Modelo (exemplo)\nResponsável: Maria Exemplo · (99) 99999-0000 · contato@exemplo.com\nComércio · Loja de roupas femininas · Simples Nacional · Imperatriz/MA\n6 anos · 5 funcionários · 2 sócios\n\n*Score 30 · Risco* (trava: fôlego de caixa abaixo de 15 dias; cobertura da dívida abaixo de 1,0)\nRentabilidade 17 · Caixa 13 · Endividamento 63 · Gestão 36\nPPS: Pessoas 47 · Processos 33 · Sistema 27\nConfiança dos dados: Média\n\n*DRE mensal*\nFaturamento R$ 85.000 · CV R$ 51.500 · MC R$ 33.500 · Fixos R$ 31.700 · Res. operacional R$ 1.800 · Juros R$ 2.140 · Lucro líquido -R$ 340\n\n*Indicadores*\n- Margem de contribuição: 39,4%\n- Peso dos fixos: 37,3%\n- Margem operacional: 2,1% (Vermelho)\n- Margem líquida gerencial: -0,4% (Vermelho)\n- Ponto de equilíbrio (mês): R$ 80.433\n- Margem de segurança: 5,4% (Amarelo)\n- Peso de pessoas: 23,5%\n- Prazo médio de recebimento: 25 dias\n- Prazo médio de estoque: 75 dias\n- Prazo médio de pagamento: 24 dias\n- Ciclo financeiro: 76 dias (Vermelho)\n- Necessidade de capital de giro: R$ 135.000\n- Fôlego de caixa: 10 dias (Vermelho)\n- Retiradas extras ÷ resultado operacional: 138,9% (Vermelho)\n- Impostos e contas em atraso: R$ 4.000 (Amarelo)\n- Comprometimento com parcelas: 4,7% (Verde)\n- Cobertura da dívida: 0,45 (Vermelho)\n- Custo médio da dívida (a.m.): 3,1% (Amarelo)\n- Dívida sobre faturamento anual: 6,7% (Verde)\n\n*Dados informados*\nMelhor mês R$ 120.000 · pior R$ 60.000 · a prazo 70%\nCaixa R$ 12.000 · aplic. R$ 0 · receber R$ 70.000 · estoque R$ 95.000 · fornecedores R$ 30.000 · atraso R$ 4.000 (Parcelado e em dia)\nDívida 1: Empréstimo · saldo R$ 60.000 · parcela R$ 3.200 · taxa 2.5% a.m. · 24 parcelas\nDívida 2: Cheque especial · saldo R$ 8.000 · parcela R$ 800 · taxa 8% a.m. · ? parcelas\nRetiradas extras R$ 2.500 · paga contas pessoais: Às vezes · conta separada: Sim\n\n*Alertas*\n- Há R$ 4.000 em impostos, encargos ou contas em atraso.\n- As retiradas extras dos sócios (R$ 2.500) são maiores que o resultado operacional (R$ 1.800).\n- A empresa paga contas pessoais dos sócios (às vezes).\n- Sazonalidade alta: a diferença entre o melhor e o pior mês é 70,6% do faturamento médio.\n- A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras."
+ },
+ "vazio": {
+  "input": {
+   "v": {
+    "atrasoSt": "Sem atraso"
+   },
+   "debts": [],
+   "pps": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ori": {}
+  },
+  "calc": {
+   "RB": 0,
+   "CV": 0,
+   "MC": 0,
+   "CF": 0,
+   "RO": 0,
+   "J": 0,
+   "PD": 0,
+   "LG": 0,
+   "SD": 0,
+   "unk": 0,
+   "pil": [
+    null,
+    null,
+    null
+   ],
+   "dims": {
+    "rent": null,
+    "cx": 100,
+    "div": 100,
+    "gest": null
+   },
+   "score": 100,
+   "cl": "Saudável",
+   "locks": [],
+   "al": [],
+   "conf": "Alta",
+   "est": 0,
+   "ok": false,
+   "I": {
+    "mc": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "fx": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "mop": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "mliq": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "pe": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "mseg": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "pes": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "pmr": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "pme": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "pmp": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "ciclo": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "ncg": {
+     "v": 0,
+     "st": "n",
+     "txt": "R$ 0"
+    },
+    "fol": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "ret": {
+     "v": 0,
+     "st": "v",
+     "txt": "0%"
+    },
+    "atr": {
+     "v": 0,
+     "st": "v",
+     "txt": "R$ 0"
+    },
+    "comp": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "cob": {
+     "v": null,
+     "st": "v",
+     "txt": "sem dívidas"
+    },
+    "custo": {
+     "v": null,
+     "st": "v",
+     "txt": "sem dívidas"
+    },
+    "dfat": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    }
+   }
+  },
+  "checks": [],
+  "payload": {
+   "empresa": {},
+   "classificacao": "Saudável",
+   "score": 100,
+   "travas": [],
+   "notas_dimensao": {
+    "rentabilidade": null,
+    "caixa": 100,
+    "endividamento": 100,
+    "gestao_pps": null
+   },
+   "pps_pilares": {
+    "pessoas": null,
+    "processos": null,
+    "sistema": null
+   },
+   "dre_mensal": {
+    "faturamento": "R$ 0",
+    "custos_variaveis": "R$ 0",
+    "margem_contribuicao": "R$ 0",
+    "despesas_fixas": "R$ 0",
+    "resultado_operacional": "R$ 0",
+    "juros_estimados": "R$ 0",
+    "lucro_liquido_gerencial": "R$ 0"
+   },
+   "indicadores": {
+    "Margem de contribuição": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Peso dos fixos": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem operacional": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem líquida gerencial": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Ponto de equilíbrio (mês)": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem de segurança": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Peso de pessoas": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de recebimento": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de estoque": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de pagamento": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Ciclo financeiro": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Necessidade de capital de giro": {
+     "valor": "R$ 0",
+     "situacao": "Leitura por segmento"
+    },
+    "Fôlego de caixa": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Retiradas extras ÷ resultado operacional": {
+     "valor": "0%",
+     "situacao": "Verde"
+    },
+    "Impostos e contas em atraso": {
+     "valor": "R$ 0",
+     "situacao": "Verde"
+    },
+    "Comprometimento com parcelas": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Cobertura da dívida": {
+     "valor": "sem dívidas",
+     "situacao": "Verde"
+    },
+    "Custo médio da dívida (a.m.)": {
+     "valor": "sem dívidas",
+     "situacao": "Verde"
+    },
+    "Dívida sobre faturamento anual": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    }
+   },
+   "alertas": [],
+   "dados_a_validar": [],
+   "confianca_dados": "Alta",
+   "blocos_estimados": [],
+   "dividas_sem_taxa": 0
+  },
+  "sendText": "*Diagnóstico econômico-financeiro*\nEmpresa: \nResponsável:  ·  · \n ·  ·  · \nundefined anos · undefined funcionários · undefined sócios\n\n*Score 100 · Saudável*\nRentabilidade 0 · Caixa 100 · Endividamento 100 · Gestão —\nPPS: Pessoas 0 · Processos 0 · Sistema 0\nConfiança dos dados: Alta\n\n*DRE mensal*\nFaturamento R$ 0 · CV R$ 0 · MC R$ 0 · Fixos R$ 0 · Res. operacional R$ 0 · Juros R$ 0 · Lucro líquido R$ 0\n\n*Indicadores*\n- Margem de contribuição: —\n- Peso dos fixos: —\n- Margem operacional: —\n- Margem líquida gerencial: —\n- Ponto de equilíbrio (mês): —\n- Margem de segurança: —\n- Peso de pessoas: —\n- Prazo médio de recebimento: —\n- Prazo médio de estoque: —\n- Prazo médio de pagamento: —\n- Ciclo financeiro: —\n- Necessidade de capital de giro: R$ 0\n- Fôlego de caixa: —\n- Retiradas extras ÷ resultado operacional: 0% (Verde)\n- Impostos e contas em atraso: R$ 0 (Verde)\n- Comprometimento com parcelas: —\n- Cobertura da dívida: sem dívidas (Verde)\n- Custo médio da dívida (a.m.): sem dívidas (Verde)\n- Dívida sobre faturamento anual: —\n\n*Dados informados*\nMelhor mês R$ 0 · pior R$ 0 · a prazo 0%\nCaixa R$ 0 · aplic. R$ 0 · receber R$ 0 · estoque R$ 0 · fornecedores R$ 0 · atraso R$ 0 (Sem atraso)\nRetiradas extras R$ 0 · paga contas pessoais:  · conta separada: "
+ },
+ "prejuizo": {
+  "input": {
+   "v": {
+    "nome": "Loja Modelo (exemplo)",
+    "resp": "Maria Exemplo",
+    "cnpj": "",
+    "seg": "Comércio",
+    "ativ": "Loja de roupas femininas",
+    "reg": "Simples Nacional",
+    "anos": "6",
+    "func": "5",
+    "socios": "2",
+    "cid": "Imperatriz/MA",
+    "email": "contato@exemplo.com",
+    "whats": "(99) 99999-0000",
+    "rb": "30000",
+    "melhor": "31000",
+    "pior": "29000",
+    "prazo": "70",
+    "devol": "1000",
+    "imp": "6800",
+    "cmv": "38000",
+    "comis": "2500",
+    "taxas": "2600",
+    "fretes": "600",
+    "folha": "14000",
+    "prolab": "6000",
+    "aluguel": "5500",
+    "util": "1400",
+    "contab": "1300",
+    "mkt": "2000",
+    "outras": "1500",
+    "caixa": "12000",
+    "aplic": "0",
+    "receber": "70000",
+    "estoque": "95000",
+    "fornec": "30000",
+    "atraso": "4000",
+    "atrasoSt": "Em aberto",
+    "retx": "9000",
+    "pfpj": "Sim",
+    "conta": "Não"
+   },
+   "debts": [
+    {
+     "tipo": "Cartão de crédito",
+     "saldo": "5000",
+     "parc": "6000",
+     "taxa": "",
+     "rest": ""
+    }
+   ],
+   "pps": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    0,
+    1
+   ],
+   "ori": {
+    "1": "Estimativa",
+    "2": "Estimativa",
+    "3": "Estimativa",
+    "4": "Contabilidade",
+    "5": "Estimativa"
+   }
+  },
+  "calc": {
+   "RB": 30000,
+   "CV": 51500,
+   "MC": -21500,
+   "CF": 31700,
+   "RO": -53200,
+   "J": 0,
+   "PD": 6000,
+   "LG": -53200,
+   "SD": 5000,
+   "unk": 1,
+   "pil": [
+    46.666666666666664,
+    33.33333333333333,
+    26.666666666666668
+   ],
+   "dims": {
+    "rent": 0,
+    "cx": 0,
+    "div": 50,
+    "gest": 35.55555555555556
+   },
+   "score": 19,
+   "cl": "Crítico",
+   "locks": [
+    "resultado operacional negativo",
+    "fôlego de caixa abaixo de 15 dias",
+    "cobertura da dívida abaixo de 1,0"
+   ],
+   "al": [
+    [
+     "Há R$ 4.000 em impostos, encargos ou contas em atraso.",
+     true
+    ],
+    [
+     "A empresa paga contas pessoais dos sócios (sim).",
+     false
+    ],
+    [
+     "A conta bancária da empresa não é separada da pessoal.",
+     true
+    ],
+    [
+     "A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras.",
+     true
+    ]
+   ],
+   "conf": "Baixa",
+   "est": 4,
+   "ok": true,
+   "I": {
+    "mc": {
+     "v": -0.7166666666666667,
+     "st": "n",
+     "txt": "-71,7%"
+    },
+    "fx": {
+     "v": 1.0566666666666666,
+     "st": "n",
+     "txt": "105,7%"
+    },
+    "mop": {
+     "v": -1.7733333333333334,
+     "st": "r",
+     "txt": "-177,3%"
+    },
+    "mliq": {
+     "v": -1.7733333333333334,
+     "st": "r",
+     "txt": "-177,3%"
+    },
+    "pe": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "mseg": {
+     "v": -1,
+     "st": "r",
+     "txt": "-100%"
+    },
+    "pes": {
+     "v": 0.6666666666666666,
+     "st": "n",
+     "txt": "66,7%"
+    },
+    "pmr": {
+     "v": 70,
+     "st": "n",
+     "txt": "70 dias"
+    },
+    "pme": {
+     "v": 75,
+     "st": "n",
+     "txt": "75 dias"
+    },
+    "pmp": {
+     "v": 23.68421052631579,
+     "st": "n",
+     "txt": "24 dias"
+    },
+    "ciclo": {
+     "v": 121.31578947368422,
+     "st": "r",
+     "txt": "121 dias"
+    },
+    "ncg": {
+     "v": 135000,
+     "st": "n",
+     "txt": "R$ 135.000"
+    },
+    "fol": {
+     "v": 9.549071618037136,
+     "st": "r",
+     "txt": "10 dias"
+    },
+    "ret": {
+     "v": "Infinity",
+     "st": "r",
+     "txt": "resultado ≤ 0"
+    },
+    "atr": {
+     "v": 4000,
+     "st": "r",
+     "txt": "R$ 4.000"
+    },
+    "comp": {
+     "v": 0.2,
+     "st": "a",
+     "txt": "20%"
+    },
+    "cob": {
+     "v": -8.866666666666667,
+     "st": "r",
+     "txt": "-8,87"
+    },
+    "custo": {
+     "v": null,
+     "st": "n",
+     "txt": "taxa não informada"
+    },
+    "dfat": {
+     "v": 0.013888888888888888,
+     "st": "v",
+     "txt": "1,4%"
+    }
+   }
+  },
+  "checks": [
+   "O custo das mercadorias está maior que o faturamento.",
+   "Na dívida 1, a parcela é maior que o saldo devedor."
+  ],
+  "payload": {
+   "empresa": {
+    "segmento": "Comércio",
+    "atividade": "Loja de roupas femininas",
+    "regime": "Simples Nacional",
+    "anos": "6",
+    "funcionarios": "5",
+    "socios": "2"
+   },
+   "classificacao": "Crítico",
+   "score": 19,
+   "travas": [
+    "resultado operacional negativo",
+    "fôlego de caixa abaixo de 15 dias",
+    "cobertura da dívida abaixo de 1,0"
+   ],
+   "notas_dimensao": {
+    "rentabilidade": 0,
+    "caixa": 0,
+    "endividamento": 50,
+    "gestao_pps": 35.55555555555556
+   },
+   "pps_pilares": {
+    "pessoas": 46.666666666666664,
+    "processos": 33.33333333333333,
+    "sistema": 26.666666666666668
+   },
+   "dre_mensal": {
+    "faturamento": "R$ 30.000",
+    "custos_variaveis": "R$ 51.500",
+    "margem_contribuicao": "-R$ 21.500",
+    "despesas_fixas": "R$ 31.700",
+    "resultado_operacional": "-R$ 53.200",
+    "juros_estimados": "R$ 0",
+    "lucro_liquido_gerencial": "-R$ 53.200"
+   },
+   "indicadores": {
+    "Margem de contribuição": {
+     "valor": "-71,7%",
+     "situacao": "Leitura por segmento"
+    },
+    "Peso dos fixos": {
+     "valor": "105,7%",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem operacional": {
+     "valor": "-177,3%",
+     "situacao": "Vermelho"
+    },
+    "Margem líquida gerencial": {
+     "valor": "-177,3%",
+     "situacao": "Vermelho"
+    },
+    "Ponto de equilíbrio (mês)": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem de segurança": {
+     "valor": "-100%",
+     "situacao": "Vermelho"
+    },
+    "Peso de pessoas": {
+     "valor": "66,7%",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de recebimento": {
+     "valor": "70 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de estoque": {
+     "valor": "75 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de pagamento": {
+     "valor": "24 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Ciclo financeiro": {
+     "valor": "121 dias",
+     "situacao": "Vermelho"
+    },
+    "Necessidade de capital de giro": {
+     "valor": "R$ 135.000",
+     "situacao": "Leitura por segmento"
+    },
+    "Fôlego de caixa": {
+     "valor": "10 dias",
+     "situacao": "Vermelho"
+    },
+    "Retiradas extras ÷ resultado operacional": {
+     "valor": "resultado ≤ 0",
+     "situacao": "Vermelho"
+    },
+    "Impostos e contas em atraso": {
+     "valor": "R$ 4.000",
+     "situacao": "Vermelho"
+    },
+    "Comprometimento com parcelas": {
+     "valor": "20%",
+     "situacao": "Amarelo"
+    },
+    "Cobertura da dívida": {
+     "valor": "-8,87",
+     "situacao": "Vermelho"
+    },
+    "Custo médio da dívida (a.m.)": {
+     "valor": "taxa não informada",
+     "situacao": "Leitura por segmento"
+    },
+    "Dívida sobre faturamento anual": {
+     "valor": "1,4%",
+     "situacao": "Verde"
+    }
+   },
+   "alertas": [
+    "Há R$ 4.000 em impostos, encargos ou contas em atraso.",
+    "A empresa paga contas pessoais dos sócios (sim).",
+    "A conta bancária da empresa não é separada da pessoal.",
+    "A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras."
+   ],
+   "dados_a_validar": [
+    "O custo das mercadorias está maior que o faturamento.",
+    "Na dívida 1, a parcela é maior que o saldo devedor."
+   ],
+   "confianca_dados": "Baixa",
+   "blocos_estimados": [
+    "Receitas",
+    "Custos variáveis",
+    "Despesas fixas",
+    "Dívidas"
+   ],
+   "dividas_sem_taxa": 1
+  },
+  "sendText": "*Diagnóstico econômico-financeiro*\nEmpresa: Loja Modelo (exemplo)\nResponsável: Maria Exemplo · (99) 99999-0000 · contato@exemplo.com\nComércio · Loja de roupas femininas · Simples Nacional · Imperatriz/MA\n6 anos · 5 funcionários · 2 sócios\n\n*Score 19 · Crítico* (trava: resultado operacional negativo; fôlego de caixa abaixo de 15 dias; cobertura da dívida abaixo de 1,0)\nRentabilidade 0 · Caixa 0 · Endividamento 50 · Gestão 36\nPPS: Pessoas 47 · Processos 33 · Sistema 27\nConfiança dos dados: Baixa\n\n*DRE mensal*\nFaturamento R$ 30.000 · CV R$ 51.500 · MC -R$ 21.500 · Fixos R$ 31.700 · Res. operacional -R$ 53.200 · Juros R$ 0 · Lucro líquido -R$ 53.200\n\n*Indicadores*\n- Margem de contribuição: -71,7%\n- Peso dos fixos: 105,7%\n- Margem operacional: -177,3% (Vermelho)\n- Margem líquida gerencial: -177,3% (Vermelho)\n- Ponto de equilíbrio (mês): —\n- Margem de segurança: -100% (Vermelho)\n- Peso de pessoas: 66,7%\n- Prazo médio de recebimento: 70 dias\n- Prazo médio de estoque: 75 dias\n- Prazo médio de pagamento: 24 dias\n- Ciclo financeiro: 121 dias (Vermelho)\n- Necessidade de capital de giro: R$ 135.000\n- Fôlego de caixa: 10 dias (Vermelho)\n- Retiradas extras ÷ resultado operacional: resultado ≤ 0 (Vermelho)\n- Impostos e contas em atraso: R$ 4.000 (Vermelho)\n- Comprometimento com parcelas: 20% (Amarelo)\n- Cobertura da dívida: -8,87 (Vermelho)\n- Custo médio da dívida (a.m.): taxa não informada\n- Dívida sobre faturamento anual: 1,4% (Verde)\n\n*Dados informados*\nMelhor mês R$ 31.000 · pior R$ 29.000 · a prazo 70%\nCaixa R$ 12.000 · aplic. R$ 0 · receber R$ 70.000 · estoque R$ 95.000 · fornecedores R$ 30.000 · atraso R$ 4.000 (Em aberto)\nDívida 1: Cartão de crédito · saldo R$ 5.000 · parcela R$ 6.000 · taxa ?% a.m. · ? parcelas\nRetiradas extras R$ 9.000 · paga contas pessoais: Sim · conta separada: Não\n\n*Alertas*\n- Há R$ 4.000 em impostos, encargos ou contas em atraso.\n- A empresa paga contas pessoais dos sócios (sim).\n- A conta bancária da empresa não é separada da pessoal.\n- A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras.\n\n*Dados a conferir*\n- O custo das mercadorias está maior que o faturamento.\n- Na dívida 1, a parcela é maior que o saldo devedor."
+ },
+ "saudavel": {
+  "input": {
+   "v": {
+    "nome": "Loja Modelo (exemplo)",
+    "resp": "Maria Exemplo",
+    "cnpj": "",
+    "seg": "Comércio",
+    "ativ": "Loja de roupas femininas",
+    "reg": "Simples Nacional",
+    "anos": "6",
+    "func": "5",
+    "socios": "2",
+    "cid": "Imperatriz/MA",
+    "email": "contato@exemplo.com",
+    "whats": "(99) 99999-0000",
+    "rb": "200000",
+    "melhor": "120000",
+    "pior": "60000",
+    "prazo": "70",
+    "devol": "1000",
+    "imp": "6800",
+    "cmv": "60000",
+    "comis": "2500",
+    "taxas": "2600",
+    "fretes": "600",
+    "folha": "14000",
+    "prolab": "6000",
+    "aluguel": "5500",
+    "util": "1400",
+    "contab": "1300",
+    "mkt": "2000",
+    "outras": "1500",
+    "caixa": "150000",
+    "aplic": "0",
+    "receber": "70000",
+    "estoque": "95000",
+    "fornec": "30000",
+    "atraso": "0",
+    "atrasoSt": "Sem atraso",
+    "retx": "0",
+    "pfpj": "Não",
+    "conta": "Sim"
+   },
+   "debts": [],
+   "pps": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "ori": {}
+  },
+  "calc": {
+   "RB": 200000,
+   "CV": 73500,
+   "MC": 126500,
+   "CF": 31700,
+   "RO": 94800,
+   "J": 0,
+   "PD": 0,
+   "LG": 94800,
+   "SD": 0,
+   "unk": 0,
+   "pil": [
+    100,
+    100,
+    100
+   ],
+   "dims": {
+    "rent": 100,
+    "cx": 87.5,
+    "div": 100,
+    "gest": 100
+   },
+   "score": 97,
+   "cl": "Saudável",
+   "locks": [],
+   "al": [],
+   "conf": "Alta",
+   "est": 0,
+   "ok": true,
+   "I": {
+    "mc": {
+     "v": 0.6325,
+     "st": "n",
+     "txt": "63,2%"
+    },
+    "fx": {
+     "v": 0.1585,
+     "st": "n",
+     "txt": "15,9%"
+    },
+    "mop": {
+     "v": 0.474,
+     "st": "v",
+     "txt": "47,4%"
+    },
+    "mliq": {
+     "v": 0.474,
+     "st": "v",
+     "txt": "47,4%"
+    },
+    "pe": {
+     "v": 50118.577075098816,
+     "st": "n",
+     "txt": "R$ 50.119"
+    },
+    "mseg": {
+     "v": 0.7494071146245059,
+     "st": "v",
+     "txt": "74,9%"
+    },
+    "pes": {
+     "v": 0.1,
+     "st": "n",
+     "txt": "10%"
+    },
+    "pmr": {
+     "v": 10.5,
+     "st": "n",
+     "txt": "11 dias"
+    },
+    "pme": {
+     "v": 47.5,
+     "st": "n",
+     "txt": "48 dias"
+    },
+    "pmp": {
+     "v": 15,
+     "st": "n",
+     "txt": "15 dias"
+    },
+    "ciclo": {
+     "v": 43,
+     "st": "a",
+     "txt": "43 dias"
+    },
+    "ncg": {
+     "v": 135000,
+     "st": "n",
+     "txt": "R$ 135.000"
+    },
+    "fol": {
+     "v": 141.9558359621451,
+     "st": "v",
+     "txt": "142 dias"
+    },
+    "ret": {
+     "v": 0,
+     "st": "v",
+     "txt": "0%"
+    },
+    "atr": {
+     "v": 0,
+     "st": "v",
+     "txt": "R$ 0"
+    },
+    "comp": {
+     "v": 0,
+     "st": "v",
+     "txt": "0%"
+    },
+    "cob": {
+     "v": null,
+     "st": "v",
+     "txt": "sem dívidas"
+    },
+    "custo": {
+     "v": null,
+     "st": "v",
+     "txt": "sem dívidas"
+    },
+    "dfat": {
+     "v": 0,
+     "st": "v",
+     "txt": "0%"
+    }
+   }
+  },
+  "checks": [],
+  "payload": {
+   "empresa": {
+    "segmento": "Comércio",
+    "atividade": "Loja de roupas femininas",
+    "regime": "Simples Nacional",
+    "anos": "6",
+    "funcionarios": "5",
+    "socios": "2"
+   },
+   "classificacao": "Saudável",
+   "score": 97,
+   "travas": [],
+   "notas_dimensao": {
+    "rentabilidade": 100,
+    "caixa": 87.5,
+    "endividamento": 100,
+    "gestao_pps": 100
+   },
+   "pps_pilares": {
+    "pessoas": 100,
+    "processos": 100,
+    "sistema": 100
+   },
+   "dre_mensal": {
+    "faturamento": "R$ 200.000",
+    "custos_variaveis": "R$ 73.500",
+    "margem_contribuicao": "R$ 126.500",
+    "despesas_fixas": "R$ 31.700",
+    "resultado_operacional": "R$ 94.800",
+    "juros_estimados": "R$ 0",
+    "lucro_liquido_gerencial": "R$ 94.800"
+   },
+   "indicadores": {
+    "Margem de contribuição": {
+     "valor": "63,2%",
+     "situacao": "Leitura por segmento"
+    },
+    "Peso dos fixos": {
+     "valor": "15,9%",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem operacional": {
+     "valor": "47,4%",
+     "situacao": "Verde"
+    },
+    "Margem líquida gerencial": {
+     "valor": "47,4%",
+     "situacao": "Verde"
+    },
+    "Ponto de equilíbrio (mês)": {
+     "valor": "R$ 50.119",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem de segurança": {
+     "valor": "74,9%",
+     "situacao": "Verde"
+    },
+    "Peso de pessoas": {
+     "valor": "10%",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de recebimento": {
+     "valor": "11 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de estoque": {
+     "valor": "48 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de pagamento": {
+     "valor": "15 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Ciclo financeiro": {
+     "valor": "43 dias",
+     "situacao": "Amarelo"
+    },
+    "Necessidade de capital de giro": {
+     "valor": "R$ 135.000",
+     "situacao": "Leitura por segmento"
+    },
+    "Fôlego de caixa": {
+     "valor": "142 dias",
+     "situacao": "Verde"
+    },
+    "Retiradas extras ÷ resultado operacional": {
+     "valor": "0%",
+     "situacao": "Verde"
+    },
+    "Impostos e contas em atraso": {
+     "valor": "R$ 0",
+     "situacao": "Verde"
+    },
+    "Comprometimento com parcelas": {
+     "valor": "0%",
+     "situacao": "Verde"
+    },
+    "Cobertura da dívida": {
+     "valor": "sem dívidas",
+     "situacao": "Verde"
+    },
+    "Custo médio da dívida (a.m.)": {
+     "valor": "sem dívidas",
+     "situacao": "Verde"
+    },
+    "Dívida sobre faturamento anual": {
+     "valor": "0%",
+     "situacao": "Verde"
+    }
+   },
+   "alertas": [],
+   "dados_a_validar": [],
+   "confianca_dados": "Alta",
+   "blocos_estimados": [],
+   "dividas_sem_taxa": 0
+  },
+  "sendText": "*Diagnóstico econômico-financeiro*\nEmpresa: Loja Modelo (exemplo)\nResponsável: Maria Exemplo · (99) 99999-0000 · contato@exemplo.com\nComércio · Loja de roupas femininas · Simples Nacional · Imperatriz/MA\n6 anos · 5 funcionários · 2 sócios\n\n*Score 97 · Saudável*\nRentabilidade 100 · Caixa 88 · Endividamento 100 · Gestão 100\nPPS: Pessoas 100 · Processos 100 · Sistema 100\nConfiança dos dados: Alta\n\n*DRE mensal*\nFaturamento R$ 200.000 · CV R$ 73.500 · MC R$ 126.500 · Fixos R$ 31.700 · Res. operacional R$ 94.800 · Juros R$ 0 · Lucro líquido R$ 94.800\n\n*Indicadores*\n- Margem de contribuição: 63,2%\n- Peso dos fixos: 15,9%\n- Margem operacional: 47,4% (Verde)\n- Margem líquida gerencial: 47,4% (Verde)\n- Ponto de equilíbrio (mês): R$ 50.119\n- Margem de segurança: 74,9% (Verde)\n- Peso de pessoas: 10%\n- Prazo médio de recebimento: 11 dias\n- Prazo médio de estoque: 48 dias\n- Prazo médio de pagamento: 15 dias\n- Ciclo financeiro: 43 dias (Amarelo)\n- Necessidade de capital de giro: R$ 135.000\n- Fôlego de caixa: 142 dias (Verde)\n- Retiradas extras ÷ resultado operacional: 0% (Verde)\n- Impostos e contas em atraso: R$ 0 (Verde)\n- Comprometimento com parcelas: 0% (Verde)\n- Cobertura da dívida: sem dívidas (Verde)\n- Custo médio da dívida (a.m.): sem dívidas (Verde)\n- Dívida sobre faturamento anual: 0% (Verde)\n\n*Dados informados*\nMelhor mês R$ 120.000 · pior R$ 60.000 · a prazo 70%\nCaixa R$ 150.000 · aplic. R$ 0 · receber R$ 70.000 · estoque R$ 95.000 · fornecedores R$ 30.000 · atraso R$ 0 (Sem atraso)\nRetiradas extras R$ 0 · paga contas pessoais: Não · conta separada: Sim"
+ },
+ "virgula_pps_parcial": {
+  "input": {
+   "v": {
+    "nome": "Loja Modelo (exemplo)",
+    "resp": "Maria Exemplo",
+    "cnpj": "",
+    "seg": "Comércio",
+    "ativ": "Loja de roupas femininas",
+    "reg": "Simples Nacional",
+    "anos": "6",
+    "func": "3",
+    "socios": "2",
+    "cid": "Imperatriz/MA",
+    "email": "contato@exemplo.com",
+    "whats": "(99) 99999-0000",
+    "rb": "85000,5",
+    "melhor": "120000",
+    "pior": "60000",
+    "prazo": "70",
+    "devol": "1000",
+    "imp": "6800",
+    "cmv": "38000",
+    "comis": "2500",
+    "taxas": "2600",
+    "fretes": "600",
+    "folha": "",
+    "prolab": "6000",
+    "aluguel": "5500",
+    "util": "1400",
+    "contab": "1300",
+    "mkt": "2000",
+    "outras": "1500",
+    "caixa": "12000",
+    "aplic": "0",
+    "receber": "70000",
+    "estoque": "95000",
+    "fornec": "30000",
+    "atraso": "4000",
+    "atrasoSt": "Parcelado e em dia",
+    "retx": "30000",
+    "pfpj": "Às vezes",
+    "conta": "Sim"
+   },
+   "debts": [
+    {
+     "tipo": "Empréstimo",
+     "saldo": "60000",
+     "parc": "3200",
+     "taxa": "2.5",
+     "rest": "24"
+    },
+    {
+     "tipo": "Cheque especial",
+     "saldo": "8000",
+     "parc": "800",
+     "taxa": "8",
+     "rest": ""
+    }
+   ],
+   "pps": [
+    3,
+    3,
+    3,
+    null,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "ori": {
+    "1": "Sistema de gestão",
+    "2": "Estimativa",
+    "3": "Extrato bancário",
+    "4": "Sistema de gestão",
+    "5": "Extrato bancário"
+   }
+  },
+  "calc": {
+   "RB": 85000.5,
+   "CV": 51500,
+   "MC": 33500.5,
+   "CF": 17700,
+   "RO": 15800.5,
+   "J": 2140,
+   "PD": 4000,
+   "LG": 13660.5,
+   "SD": 68000,
+   "unk": 0,
+   "pil": [
+    null,
+    33.33333333333333,
+    33.33333333333333
+   ],
+   "dims": {
+    "rent": 100,
+    "cx": 12.5,
+    "div": 87.5,
+    "gest": null
+   },
+   "score": 68,
+   "cl": "Atenção",
+   "locks": [],
+   "al": [
+    [
+     "Há R$ 4.000 em impostos, encargos ou contas em atraso.",
+     false
+    ],
+    [
+     "As retiradas extras dos sócios (R$ 30.000) são maiores que o resultado operacional (R$ 15.801).",
+     true
+    ],
+    [
+     "A empresa paga contas pessoais dos sócios (às vezes).",
+     false
+    ],
+    [
+     "Sazonalidade alta: a diferença entre o melhor e o pior mês é 70,6% do faturamento médio.",
+     false
+    ],
+    [
+     "A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras.",
+     true
+    ]
+   ],
+   "conf": "Média",
+   "est": 1,
+   "ok": true,
+   "I": {
+    "mc": {
+     "v": 0.39412121105169967,
+     "st": "n",
+     "txt": "39,4%"
+    },
+    "fx": {
+     "v": 0.2082340692113576,
+     "st": "n",
+     "txt": "20,8%"
+    },
+    "mop": {
+     "v": 0.1858871418403421,
+     "st": "v",
+     "txt": "18,6%"
+    },
+    "mliq": {
+     "v": 0.16071081934812148,
+     "st": "v",
+     "txt": "16,1%"
+    },
+    "pe": {
+     "v": 44910.04164116954,
+     "st": "n",
+     "txt": "R$ 44.910"
+    },
+    "mseg": {
+     "v": 0.4716496768704944,
+     "st": "v",
+     "txt": "47,2%"
+    },
+    "pes": {
+     "v": 0.07058782007164664,
+     "st": "n",
+     "txt": "7,1%"
+    },
+    "pmr": {
+     "v": 24.705737025076324,
+     "st": "n",
+     "txt": "25 dias"
+    },
+    "pme": {
+     "v": 75,
+     "st": "n",
+     "txt": "75 dias"
+    },
+    "pmp": {
+     "v": 23.68421052631579,
+     "st": "n",
+     "txt": "24 dias"
+    },
+    "ciclo": {
+     "v": 76.02152649876054,
+     "st": "r",
+     "txt": "76 dias"
+    },
+    "ncg": {
+     "v": 135000,
+     "st": "n",
+     "txt": "R$ 135.000"
+    },
+    "fol": {
+     "v": 16.589861751152075,
+     "st": "r",
+     "txt": "17 dias"
+    },
+    "ret": {
+     "v": 1.8986740925920065,
+     "st": "r",
+     "txt": "189,9%"
+    },
+    "atr": {
+     "v": 4000,
+     "st": "a",
+     "txt": "R$ 4.000"
+    },
+    "comp": {
+     "v": 0.04705854671443109,
+     "st": "v",
+     "txt": "4,7%"
+    },
+    "cob": {
+     "v": 3.950125,
+     "st": "v",
+     "txt": "3,95"
+    },
+    "custo": {
+     "v": 0.03147058823529412,
+     "st": "a",
+     "txt": "3,1%"
+    },
+    "dfat": {
+     "v": 0.06666627451211071,
+     "st": "v",
+     "txt": "6,7%"
+    }
+   }
+  },
+  "checks": [
+   "Há funcionários registrados, mas a folha está zerada."
+  ],
+  "payload": {
+   "empresa": {
+    "segmento": "Comércio",
+    "atividade": "Loja de roupas femininas",
+    "regime": "Simples Nacional",
+    "anos": "6",
+    "funcionarios": "3",
+    "socios": "2"
+   },
+   "classificacao": "Atenção",
+   "score": 68,
+   "travas": [],
+   "notas_dimensao": {
+    "rentabilidade": 100,
+    "caixa": 12.5,
+    "endividamento": 87.5,
+    "gestao_pps": null
+   },
+   "pps_pilares": {
+    "pessoas": null,
+    "processos": 33.33333333333333,
+    "sistema": 33.33333333333333
+   },
+   "dre_mensal": {
+    "faturamento": "R$ 85.001",
+    "custos_variaveis": "R$ 51.500",
+    "margem_contribuicao": "R$ 33.501",
+    "despesas_fixas": "R$ 17.700",
+    "resultado_operacional": "R$ 15.801",
+    "juros_estimados": "R$ 2.140",
+    "lucro_liquido_gerencial": "R$ 13.661"
+   },
+   "indicadores": {
+    "Margem de contribuição": {
+     "valor": "39,4%",
+     "situacao": "Leitura por segmento"
+    },
+    "Peso dos fixos": {
+     "valor": "20,8%",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem operacional": {
+     "valor": "18,6%",
+     "situacao": "Verde"
+    },
+    "Margem líquida gerencial": {
+     "valor": "16,1%",
+     "situacao": "Verde"
+    },
+    "Ponto de equilíbrio (mês)": {
+     "valor": "R$ 44.910",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem de segurança": {
+     "valor": "47,2%",
+     "situacao": "Verde"
+    },
+    "Peso de pessoas": {
+     "valor": "7,1%",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de recebimento": {
+     "valor": "25 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de estoque": {
+     "valor": "75 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de pagamento": {
+     "valor": "24 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Ciclo financeiro": {
+     "valor": "76 dias",
+     "situacao": "Vermelho"
+    },
+    "Necessidade de capital de giro": {
+     "valor": "R$ 135.000",
+     "situacao": "Leitura por segmento"
+    },
+    "Fôlego de caixa": {
+     "valor": "17 dias",
+     "situacao": "Vermelho"
+    },
+    "Retiradas extras ÷ resultado operacional": {
+     "valor": "189,9%",
+     "situacao": "Vermelho"
+    },
+    "Impostos e contas em atraso": {
+     "valor": "R$ 4.000",
+     "situacao": "Amarelo"
+    },
+    "Comprometimento com parcelas": {
+     "valor": "4,7%",
+     "situacao": "Verde"
+    },
+    "Cobertura da dívida": {
+     "valor": "3,95",
+     "situacao": "Verde"
+    },
+    "Custo médio da dívida (a.m.)": {
+     "valor": "3,1%",
+     "situacao": "Amarelo"
+    },
+    "Dívida sobre faturamento anual": {
+     "valor": "6,7%",
+     "situacao": "Verde"
+    }
+   },
+   "alertas": [
+    "Há R$ 4.000 em impostos, encargos ou contas em atraso.",
+    "As retiradas extras dos sócios (R$ 30.000) são maiores que o resultado operacional (R$ 15.801).",
+    "A empresa paga contas pessoais dos sócios (às vezes).",
+    "Sazonalidade alta: a diferença entre o melhor e o pior mês é 70,6% do faturamento médio.",
+    "A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras."
+   ],
+   "dados_a_validar": [
+    "Há funcionários registrados, mas a folha está zerada."
+   ],
+   "confianca_dados": "Média",
+   "blocos_estimados": [
+    "Custos variáveis"
+   ],
+   "dividas_sem_taxa": 0
+  },
+  "sendText": "*Diagnóstico econômico-financeiro*\nEmpresa: Loja Modelo (exemplo)\nResponsável: Maria Exemplo · (99) 99999-0000 · contato@exemplo.com\nComércio · Loja de roupas femininas · Simples Nacional · Imperatriz/MA\n6 anos · 3 funcionários · 2 sócios\n\n*Score 68 · Atenção*\nRentabilidade 100 · Caixa 13 · Endividamento 88 · Gestão —\nPPS: Pessoas 0 · Processos 33 · Sistema 33\nConfiança dos dados: Média\n\n*DRE mensal*\nFaturamento R$ 85.001 · CV R$ 51.500 · MC R$ 33.501 · Fixos R$ 17.700 · Res. operacional R$ 15.801 · Juros R$ 2.140 · Lucro líquido R$ 13.661\n\n*Indicadores*\n- Margem de contribuição: 39,4%\n- Peso dos fixos: 20,8%\n- Margem operacional: 18,6% (Verde)\n- Margem líquida gerencial: 16,1% (Verde)\n- Ponto de equilíbrio (mês): R$ 44.910\n- Margem de segurança: 47,2% (Verde)\n- Peso de pessoas: 7,1%\n- Prazo médio de recebimento: 25 dias\n- Prazo médio de estoque: 75 dias\n- Prazo médio de pagamento: 24 dias\n- Ciclo financeiro: 76 dias (Vermelho)\n- Necessidade de capital de giro: R$ 135.000\n- Fôlego de caixa: 17 dias (Vermelho)\n- Retiradas extras ÷ resultado operacional: 189,9% (Vermelho)\n- Impostos e contas em atraso: R$ 4.000 (Amarelo)\n- Comprometimento com parcelas: 4,7% (Verde)\n- Cobertura da dívida: 3,95 (Verde)\n- Custo médio da dívida (a.m.): 3,1% (Amarelo)\n- Dívida sobre faturamento anual: 6,7% (Verde)\n\n*Dados informados*\nMelhor mês R$ 120.000 · pior R$ 60.000 · a prazo 70%\nCaixa R$ 12.000 · aplic. R$ 0 · receber R$ 70.000 · estoque R$ 95.000 · fornecedores R$ 30.000 · atraso R$ 4.000 (Parcelado e em dia)\nDívida 1: Empréstimo · saldo R$ 60.000 · parcela R$ 3.200 · taxa 2.5% a.m. · 24 parcelas\nDívida 2: Cheque especial · saldo R$ 8.000 · parcela R$ 800 · taxa 8% a.m. · ? parcelas\nRetiradas extras R$ 30.000 · paga contas pessoais: Às vezes · conta separada: Sim\n\n*Alertas*\n- Há R$ 4.000 em impostos, encargos ou contas em atraso.\n- As retiradas extras dos sócios (R$ 30.000) são maiores que o resultado operacional (R$ 15.801).\n- A empresa paga contas pessoais dos sócios (às vezes).\n- Sazonalidade alta: a diferença entre o melhor e o pior mês é 70,6% do faturamento médio.\n- A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras.\n\n*Dados a conferir*\n- Há funcionários registrados, mas a folha está zerada."
+ },
+ "inconsistente": {
+  "input": {
+   "v": {
+    "nome": "Loja Modelo (exemplo)",
+    "resp": "Maria Exemplo",
+    "cnpj": "",
+    "seg": "Comércio",
+    "ativ": "Loja de roupas femininas",
+    "reg": "Simples Nacional",
+    "anos": "6",
+    "func": "5",
+    "socios": "2",
+    "cid": "Imperatriz/MA",
+    "email": "contato@exemplo.com",
+    "whats": "(99) 99999-0000",
+    "rb": "85000",
+    "melhor": "120000",
+    "pior": "130000",
+    "prazo": "70",
+    "devol": "1000",
+    "imp": "6800",
+    "cmv": "90000",
+    "comis": "2500",
+    "taxas": "2600",
+    "fretes": "600",
+    "folha": "14000",
+    "prolab": "6000",
+    "aluguel": "5500",
+    "util": "1400",
+    "contab": "1300",
+    "mkt": "2000",
+    "outras": "1500",
+    "caixa": "12000",
+    "aplic": "0",
+    "receber": "70000",
+    "estoque": "95000",
+    "fornec": "30000",
+    "atraso": "4000",
+    "atrasoSt": "Parcelado e em dia",
+    "retx": "2500",
+    "pfpj": "Às vezes",
+    "conta": "Sim"
+   },
+   "debts": [
+    {
+     "tipo": "Empréstimo",
+     "saldo": "60000",
+     "parc": "3200",
+     "taxa": "2.5",
+     "rest": "24"
+    },
+    {
+     "tipo": "Cheque especial",
+     "saldo": "8000",
+     "parc": "800",
+     "taxa": "8",
+     "rest": ""
+    }
+   ],
+   "pps": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    0,
+    1
+   ],
+   "ori": {
+    "1": "Sistema de gestão",
+    "2": "Estimativa",
+    "3": "Extrato bancário",
+    "4": "Sistema de gestão",
+    "5": "Extrato bancário"
+   }
+  },
+  "calc": {
+   "RB": 85000,
+   "CV": 103500,
+   "MC": -18500,
+   "CF": 31700,
+   "RO": -50200,
+   "J": 2140,
+   "PD": 4000,
+   "LG": -52340,
+   "SD": 68000,
+   "unk": 0,
+   "pil": [
+    46.666666666666664,
+    33.33333333333333,
+    26.666666666666668
+   ],
+   "dims": {
+    "rent": 0,
+    "cx": 25,
+    "div": 62.5,
+    "gest": 35.55555555555556
+   },
+   "score": 28,
+   "cl": "Risco",
+   "locks": [
+    "resultado operacional negativo",
+    "fôlego de caixa abaixo de 15 dias",
+    "cobertura da dívida abaixo de 1,0"
+   ],
+   "al": [
+    [
+     "Há R$ 4.000 em impostos, encargos ou contas em atraso.",
+     false
+    ],
+    [
+     "A empresa paga contas pessoais dos sócios (às vezes).",
+     false
+    ],
+    [
+     "A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras.",
+     true
+    ]
+   ],
+   "conf": "Média",
+   "est": 1,
+   "ok": true,
+   "I": {
+    "mc": {
+     "v": -0.21764705882352942,
+     "st": "n",
+     "txt": "-21,8%"
+    },
+    "fx": {
+     "v": 0.3729411764705882,
+     "st": "n",
+     "txt": "37,3%"
+    },
+    "mop": {
+     "v": -0.5905882352941176,
+     "st": "r",
+     "txt": "-59,1%"
+    },
+    "mliq": {
+     "v": -0.615764705882353,
+     "st": "r",
+     "txt": "-61,6%"
+    },
+    "pe": {
+     "v": null,
+     "st": "n",
+     "txt": "—"
+    },
+    "mseg": {
+     "v": -1,
+     "st": "r",
+     "txt": "-100%"
+    },
+    "pes": {
+     "v": 0.23529411764705882,
+     "st": "n",
+     "txt": "23,5%"
+    },
+    "pmr": {
+     "v": 24.705882352941174,
+     "st": "n",
+     "txt": "25 dias"
+    },
+    "pme": {
+     "v": 31.666666666666668,
+     "st": "n",
+     "txt": "32 dias"
+    },
+    "pmp": {
+     "v": 10,
+     "st": "n",
+     "txt": "10 dias"
+    },
+    "ciclo": {
+     "v": 46.372549019607845,
+     "st": "a",
+     "txt": "46 dias"
+    },
+    "ncg": {
+     "v": 135000,
+     "st": "n",
+     "txt": "R$ 135.000"
+    },
+    "fol": {
+     "v": 10.08403361344538,
+     "st": "r",
+     "txt": "10 dias"
+    },
+    "ret": {
+     "v": "Infinity",
+     "st": "r",
+     "txt": "resultado ≤ 0"
+    },
+    "atr": {
+     "v": 4000,
+     "st": "a",
+     "txt": "R$ 4.000"
+    },
+    "comp": {
+     "v": 0.047058823529411764,
+     "st": "v",
+     "txt": "4,7%"
+    },
+    "cob": {
+     "v": -12.55,
+     "st": "r",
+     "txt": "-12,55"
+    },
+    "custo": {
+     "v": 0.03147058823529412,
+     "st": "a",
+     "txt": "3,1%"
+    },
+    "dfat": {
+     "v": 0.06666666666666667,
+     "st": "v",
+     "txt": "6,7%"
+    }
+   }
+  },
+  "checks": [
+   "O custo das mercadorias está maior que o faturamento.",
+   "O pior mês está maior que o melhor mês."
+  ],
+  "payload": {
+   "empresa": {
+    "segmento": "Comércio",
+    "atividade": "Loja de roupas femininas",
+    "regime": "Simples Nacional",
+    "anos": "6",
+    "funcionarios": "5",
+    "socios": "2"
+   },
+   "classificacao": "Risco",
+   "score": 28,
+   "travas": [
+    "resultado operacional negativo",
+    "fôlego de caixa abaixo de 15 dias",
+    "cobertura da dívida abaixo de 1,0"
+   ],
+   "notas_dimensao": {
+    "rentabilidade": 0,
+    "caixa": 25,
+    "endividamento": 62.5,
+    "gestao_pps": 35.55555555555556
+   },
+   "pps_pilares": {
+    "pessoas": 46.666666666666664,
+    "processos": 33.33333333333333,
+    "sistema": 26.666666666666668
+   },
+   "dre_mensal": {
+    "faturamento": "R$ 85.000",
+    "custos_variaveis": "R$ 103.500",
+    "margem_contribuicao": "-R$ 18.500",
+    "despesas_fixas": "R$ 31.700",
+    "resultado_operacional": "-R$ 50.200",
+    "juros_estimados": "R$ 2.140",
+    "lucro_liquido_gerencial": "-R$ 52.340"
+   },
+   "indicadores": {
+    "Margem de contribuição": {
+     "valor": "-21,8%",
+     "situacao": "Leitura por segmento"
+    },
+    "Peso dos fixos": {
+     "valor": "37,3%",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem operacional": {
+     "valor": "-59,1%",
+     "situacao": "Vermelho"
+    },
+    "Margem líquida gerencial": {
+     "valor": "-61,6%",
+     "situacao": "Vermelho"
+    },
+    "Ponto de equilíbrio (mês)": {
+     "valor": "—",
+     "situacao": "Leitura por segmento"
+    },
+    "Margem de segurança": {
+     "valor": "-100%",
+     "situacao": "Vermelho"
+    },
+    "Peso de pessoas": {
+     "valor": "23,5%",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de recebimento": {
+     "valor": "25 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de estoque": {
+     "valor": "32 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Prazo médio de pagamento": {
+     "valor": "10 dias",
+     "situacao": "Leitura por segmento"
+    },
+    "Ciclo financeiro": {
+     "valor": "46 dias",
+     "situacao": "Amarelo"
+    },
+    "Necessidade de capital de giro": {
+     "valor": "R$ 135.000",
+     "situacao": "Leitura por segmento"
+    },
+    "Fôlego de caixa": {
+     "valor": "10 dias",
+     "situacao": "Vermelho"
+    },
+    "Retiradas extras ÷ resultado operacional": {
+     "valor": "resultado ≤ 0",
+     "situacao": "Vermelho"
+    },
+    "Impostos e contas em atraso": {
+     "valor": "R$ 4.000",
+     "situacao": "Amarelo"
+    },
+    "Comprometimento com parcelas": {
+     "valor": "4,7%",
+     "situacao": "Verde"
+    },
+    "Cobertura da dívida": {
+     "valor": "-12,55",
+     "situacao": "Vermelho"
+    },
+    "Custo médio da dívida (a.m.)": {
+     "valor": "3,1%",
+     "situacao": "Amarelo"
+    },
+    "Dívida sobre faturamento anual": {
+     "valor": "6,7%",
+     "situacao": "Verde"
+    }
+   },
+   "alertas": [
+    "Há R$ 4.000 em impostos, encargos ou contas em atraso.",
+    "A empresa paga contas pessoais dos sócios (às vezes).",
+    "A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras."
+   ],
+   "dados_a_validar": [
+    "O custo das mercadorias está maior que o faturamento.",
+    "O pior mês está maior que o melhor mês."
+   ],
+   "confianca_dados": "Média",
+   "blocos_estimados": [
+    "Custos variáveis"
+   ],
+   "dividas_sem_taxa": 0
+  },
+  "sendText": "*Diagnóstico econômico-financeiro*\nEmpresa: Loja Modelo (exemplo)\nResponsável: Maria Exemplo · (99) 99999-0000 · contato@exemplo.com\nComércio · Loja de roupas femininas · Simples Nacional · Imperatriz/MA\n6 anos · 5 funcionários · 2 sócios\n\n*Score 28 · Risco* (trava: resultado operacional negativo; fôlego de caixa abaixo de 15 dias; cobertura da dívida abaixo de 1,0)\nRentabilidade 0 · Caixa 25 · Endividamento 63 · Gestão 36\nPPS: Pessoas 47 · Processos 33 · Sistema 27\nConfiança dos dados: Média\n\n*DRE mensal*\nFaturamento R$ 85.000 · CV R$ 103.500 · MC -R$ 18.500 · Fixos R$ 31.700 · Res. operacional -R$ 50.200 · Juros R$ 2.140 · Lucro líquido -R$ 52.340\n\n*Indicadores*\n- Margem de contribuição: -21,8%\n- Peso dos fixos: 37,3%\n- Margem operacional: -59,1% (Vermelho)\n- Margem líquida gerencial: -61,6% (Vermelho)\n- Ponto de equilíbrio (mês): —\n- Margem de segurança: -100% (Vermelho)\n- Peso de pessoas: 23,5%\n- Prazo médio de recebimento: 25 dias\n- Prazo médio de estoque: 32 dias\n- Prazo médio de pagamento: 10 dias\n- Ciclo financeiro: 46 dias (Amarelo)\n- Necessidade de capital de giro: R$ 135.000\n- Fôlego de caixa: 10 dias (Vermelho)\n- Retiradas extras ÷ resultado operacional: resultado ≤ 0 (Vermelho)\n- Impostos e contas em atraso: R$ 4.000 (Amarelo)\n- Comprometimento com parcelas: 4,7% (Verde)\n- Cobertura da dívida: -12,55 (Vermelho)\n- Custo médio da dívida (a.m.): 3,1% (Amarelo)\n- Dívida sobre faturamento anual: 6,7% (Verde)\n\n*Dados informados*\nMelhor mês R$ 120.000 · pior R$ 130.000 · a prazo 70%\nCaixa R$ 12.000 · aplic. R$ 0 · receber R$ 70.000 · estoque R$ 95.000 · fornecedores R$ 30.000 · atraso R$ 4.000 (Parcelado e em dia)\nDívida 1: Empréstimo · saldo R$ 60.000 · parcela R$ 3.200 · taxa 2.5% a.m. · 24 parcelas\nDívida 2: Cheque especial · saldo R$ 8.000 · parcela R$ 800 · taxa 8% a.m. · ? parcelas\nRetiradas extras R$ 2.500 · paga contas pessoais: Às vezes · conta separada: Sim\n\n*Alertas*\n- Há R$ 4.000 em impostos, encargos ou contas em atraso.\n- A empresa paga contas pessoais dos sócios (às vezes).\n- A empresa usa cheque especial ou rotativo do cartão, as linhas de crédito mais caras.\n\n*Dados a conferir*\n- O custo das mercadorias está maior que o faturamento.\n- O pior mês está maior que o melhor mês."
+ }
+}

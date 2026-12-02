@@ -1,0 +1,11 @@
+const html=require('fs').readFileSync(require('path').join(__dirname,'../../docs/artefato-original.html'),'utf8');
+const EX=eval('('+html.match(/const EX=(\{.*?\});\n/)[1]+')');
+const clone=o=>JSON.parse(JSON.stringify(o));
+const c={};
+c.exemplo=clone(EX);
+c.vazio={v:{atrasoSt:'Sem atraso'},debts:[],pps:Array(15).fill(null),ori:{}};
+let x=clone(EX);x.v.rb='30000';x.v.melhor='31000';x.v.pior='29000';x.v.atrasoSt='Em aberto';x.v.retx='9000';x.v.conta='Não';x.v.pfpj='Sim';x.debts=[{tipo:'Cartão de crédito',saldo:'5000',parc:'6000',taxa:'',rest:''}];x.ori={1:'Estimativa',2:'Estimativa',3:'Estimativa',4:'Contabilidade',5:'Estimativa'};c.prejuizo=x;
+x=clone(EX);x.v.rb='200000';x.v.cmv='60000';x.v.atraso='0';x.v.atrasoSt='Sem atraso';x.v.retx='0';x.v.pfpj='Não';x.debts=[];x.v.caixa='150000';x.pps=Array(15).fill(3);x.ori={};c.saudavel=x;
+x=clone(EX);x.v.retx='30000';x.v.rb='85000,5';x.pps=[3,3,3,null,1,1,1,1,1,1,1,1,1,1,1];x.v.func='3';x.v.folha='';c.virgula_pps_parcial=x;
+x=clone(EX);x.v.cmv='90000';x.v.pior='130000';c.inconsistente=x;
+module.exports=c;
