@@ -5,7 +5,7 @@ import { payload } from '@/lib/prompt';
 
 // fixtures/artefato.json foi gerado rodando o próprio docs/artefato-original.html no Chromium
 // (ver tests/harness/). Se o port mudar qualquer fórmula, estes testes quebram.
-type Fx = { input: Estado; calc: any; checks: string[]; payload: any; sendText: string };
+type Fx = { input: Estado; calc: unknown; checks: string[]; payload: unknown; sendText: string };
 const F = fixtures as unknown as Record<string, Fx>;
 
 describe('calc() é idêntico ao artefato', () => {
@@ -14,7 +14,8 @@ describe('calc() é idêntico ao artefato', () => {
       const c = calc(fx.input);
       const I: Record<string, unknown> = {};
       for (const k in c.I) { const x = c.I[k]; I[k] = { v: x.v === Infinity ? 'Infinity' : x.v, st: x.st, txt: x.f(x.v) }; }
-      const { I: _i, ...resto } = c;
+      const resto: Partial<typeof c> = { ...c };
+      delete resto.I;
       expect(JSON.parse(JSON.stringify({ ...resto, I }))).toEqual(fx.calc);
       expect(checks(fx.input)).toEqual(fx.checks);
       expect(JSON.parse(JSON.stringify(payload(fx.input)))).toEqual(fx.payload);
